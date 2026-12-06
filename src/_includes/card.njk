@@ -1,0 +1,12 @@
+{#- One card on the homepage. It's a link only if the item has a link. -#}
+{%- set tag = "a" if item.data.link else "div" -%}
+    <{{ tag }} class="post-card"{% if item.data.link %} href="{{ item.data.link }}"{% endif %}>
+      <img src="{{ item.data.thumbnail }}" alt="">
+      <h2>{{ item.data.title }}{% if item.data.link %} ↗{% endif %}</h2>
+{%- if item.data.description %}
+      <p>{{ item.data.description }}</p>
+{%- endif %}
+{%- if item.data.tags %}
+      <p class="tags">{{ item.data.tags | join(", ") }}</p>
+{%- endif %}
+    </{{ tag }}>

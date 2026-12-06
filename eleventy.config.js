@@ -11,6 +11,17 @@ export default function (eleventyConfig) {
     "src/_redirects": "_redirects",
   });
 
+  // Everything Jeff made, one file per item in src/items.
+  // Sorted by "order" (items without one go last), then by title A–Z.
+  eleventyConfig.addCollection("items", (api) =>
+    api.getFilteredByGlob("src/items/*.md").sort((a, b) => {
+      const orderA = a.data.order ?? Infinity;
+      const orderB = b.data.order ?? Infinity;
+      if (orderA !== orderB) return orderA - orderB;
+      return a.data.title.localeCompare(b.data.title);
+    })
+  );
+
   // for the footer copyright
   eleventyConfig.addGlobalData("year", new Date().getFullYear());
 

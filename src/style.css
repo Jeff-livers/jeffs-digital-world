@@ -182,33 +182,27 @@ h1, h2, h3 {
   display: block;
   background: #fff;
   text-decoration: none;
+  padding-bottom: 24px;
 }
 
-.post-card > img,
-.post-card .placeholder {
+.post-card > img {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-}
-
-.post-card .placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--dark);
-}
-
-.post-card .placeholder img {
-  width: 35%;
-}
-
-.post-card:nth-child(3n+2) .placeholder {
-  background: var(--teal);
 }
 
 .post-card h2 {
   font-size: 24px;
-  padding: 18px 20px 24px;
+  padding: 18px 20px 0;
+}
+
+.post-card p {
+  padding: 4px 20px 0;
+}
+
+.post-card .tags {
+  font-size: 14px;
+  color: var(--muted);
 }
 
 /* ===== single post ===== */
@@ -319,6 +313,19 @@ h1, h2, h3 {
   }
 }
 
+/* homepage grid: 2 columns on tablets, 1 on phones */
+@media (max-width: 1023px) {
+  .post-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .post-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ===== phone ===== */
 
 @media (max-width: 767px) {
@@ -385,9 +392,6 @@ h1, h2, h3 {
   .hero-art {
     justify-self: center;
     max-width: 380px;
-  }
-  .post-grid {
-    grid-template-columns: 1fr;
   }
   .post h1 {
     font-size: 32px;

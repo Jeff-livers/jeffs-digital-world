@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1><img src="/Images/title.png" alt="Jeff's Digital World"></h1>
+      </div>
+      <img class="hero-art" src="/Images/hero-cards.png" alt="">
+    </div>
+  </section>
+
+  <section class="wrap post-grid">
+{%- for item in collections.items %}
+{% include "card.njk" %}
+{%- endfor %}
+  </section>
