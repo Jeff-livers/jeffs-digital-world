@@ -1,0 +1,43 @@
+# Pages CMS settings — this is what powers the editor at https://app.pagescms.org
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  input: src/Images
+  output: /Images
+
+content:
+  - name: items
+    label: Things I made
+    type: collection
+    path: src/items
+    filename: "{primary}.md"
+    view:
+      fields: [title, tags, order]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: thumbnail, label: Thumbnail, type: image, required: true }
+      - { name: description, label: Short description, type: string }
+      - { name: link, label: Link (if it lives on another site), type: string }
+      - { name: tags, label: Tags, description: "Like: Projects, Web art, Videos. Every tag becomes a filter button.", type: string, list: true }
+      - { name: order, label: Order, description: Lower numbers show first., type: number }
+      - { name: date, label: Date, type: date }
+
+  # friends.json is a plain list, so the whole file is one list of friends
+  - name: friends
+    label: Friends
+    type: file
+    path: src/_data/friends.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: url, label: Website, type: string }
+
+  - name: about
+    label: About page
+    type: file
+    path: src/about.md
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: body, label: Text, type: rich-text }
