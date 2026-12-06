@@ -1,0 +1,8 @@
+---
+title: Friends
+---
+    <ul>
+{%- for friend in friends.list %}
+      <li><a href="{{ friend.url }}">{{ friend.name }}</a></li>
+{%- endfor %}
+    </ul>

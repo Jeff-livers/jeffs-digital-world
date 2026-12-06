@@ -25,7 +25,15 @@
     </div>
   </header>
 
+{#- Pages with a title (About, Friends, 404) are a plain column of text. The homepage has no title. #}
+{%- if title %}
+  <main class="wrap-narrow post">
+    <h1>{{ title }}</h1>
 {{ content | safe }}
+  </main>
+{%- else %}
+{{ content | safe }}
+{%- endif %}
 
   <footer class="site-footer">
     <div class="wrap footer-top">

@@ -205,6 +205,30 @@ h1, h2, h3 {
   color: var(--muted);
 }
 
+/* homepage tag filters (yellow = the one that's on) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+.filters .pill-button {
+  font-size: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.filters .pill-button[aria-pressed="true"] {
+  background: var(--yellow);
+}
+
+.filters[hidden],
+.post-card[hidden] {
+  display: none;
+}
+
 /* ===== single post ===== */
 
 .post {
@@ -214,7 +238,7 @@ h1, h2, h3 {
 
 .post h1 {
   font-size: 40px;
-  margin-bottom: 4px;
+  margin-bottom: 16px;
 }
 
 .post .meta {
@@ -223,8 +247,13 @@ h1, h2, h3 {
   margin-bottom: 36px;
 }
 
-.post p {
+.post p,
+.post ul {
   margin-bottom: 1.2em;
+}
+
+.post ul {
+  padding-left: 20px;
 }
 
 .post h2 {
