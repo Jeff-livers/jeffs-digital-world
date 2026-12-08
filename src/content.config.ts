@@ -1,0 +1,49 @@
+import { defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+import { KINDS, RELATIONS, STATUSES, PLACES, SEASONS, LAYOUTS } from './lib/vocab';
+
+const daysIn = (y: number, m: number) => new Date(y, m, 0).getDate();
+const isLink = (v: string) => /^https?:\/\//.test(v) || v.startsWith('/');
+const isMedia = (v: string) =>
+  /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(v) || /^\/media\/.+\.(jpe?g|png|gif|webp)$/i.test(v);
+
+const entries = defineCollection({
+  // The ID is the filename exactly as written (no slugifying), so validateAll()
+  // can reject bad filenames instead of Astro quietly fixing them.
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/entries',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    title: z.string().min(1),
+    year: z.number().int().min(1900).max(2100),
+    season: z.enum(SEASONS).optional(),
+    month: z.number().int().min(1).max(12).optional(),
+    day: z.number().int().min(1).max(31).optional(),
+    kind: z.enum(KINDS),
+    relation: z.enum(RELATIONS),
+    one_line: z.string().optional(),          // required to publish (checked below)
+    status: z.enum(STATUSES).optional(),
+    part_of: reference('entries').optional(),
+    where: z.enum(PLACES).optional(),
+    materials: z.string().optional(),
+    people: z.array(z.string()).default([]),
+    topics: z.array(z.string()).default([]),
+    picture: z.string().optional(),
+    media: z.array(z.string().refine(isMedia, 'Media must be a YouTube URL or a /media/ image')).default([]),
+    action: z.object({ text: z.string(), link: z.string().refine(isLink, 'Link must be https://… or start with /') }).optional(),
+    layout: z.enum(LAYOUTS).default('auto'),
+    visibility: z.enum(['draft', 'published']).default('draft'),
+    added: z.coerce.date(),
+  }).superRefine((e, ctx) => {
+    if (e.season && e.month) ctx.addIssue({ code: 'custom', message: 'Pick a season OR a month, not both' });
+    if (e.day && !e.month) ctx.addIssue({ code: 'custom', message: 'A day needs a month' });
+    if (e.month && e.day && e.day > daysIn(e.year, e.month)) ctx.addIssue({ code: 'custom', message: 'That day does not exist in that month' });
+    if (e.visibility === 'published' && !e.one_line) ctx.addIssue({ code: 'custom', message: 'One line is required to publish' });
+  }),
+});
+
+// collectionsCol and home are added in milestones 5 and 6, with their real files.
+export const collections = { entries };

@@ -1,0 +1,19 @@
+---
+// Placeholder until Home (milestone 6). It exists so the build runs getAllEntries().
+import { getAllEntries, published } from '../lib/entries';
+const entries = published(await getAllEntries());
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jeff's Digital World</title>
+  </head>
+  <body>
+    <h1>Jeff's Digital World</h1>
+    <ul>
+      {entries.map((e) => <li>{e.data.title}</li>)}
+    </ul>
+  </body>
+</html>
