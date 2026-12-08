@@ -2,6 +2,8 @@
 // Plan §9. Run with: node scripts/import-drafts.mjs
 // Writes one file per draft (overwriting same-slug files), deletes the replaced
 // hand-written files listed in REPLACED, and prints anything Jeff needs to fix.
+// Already run (Milestone 2). Running it again overwrites later edits to entries,
+// including Jeff's typo fixes in commit 47253eb.
 
 import { readFileSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { KINDS, PLACES, RELATIONS, STATUSES, SEASONS } from '../src/lib/vocab.ts';
