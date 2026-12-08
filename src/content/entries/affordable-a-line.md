@@ -3,7 +3,7 @@ title: Affordable A Line
 year: 2026
 kind: campaign
 relation: made
-one_line: An project to keep the A line in Denver affordable
+one_line: A project to keep the A Line in Denver affordable
 status: ongoing
 where: denver
 people: []
