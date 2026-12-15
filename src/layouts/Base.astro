@@ -1,0 +1,26 @@
+---
+// Page shell: the same nav on every page (spec §13.1, "tiny" pattern).
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav><a href="/everything">everything</a> · <a href="/collections">collections</a></nav>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body { font-family: system-ui, sans-serif; color: #000; background: #fff; max-width: 40rem; margin: 0 auto; padding: 1rem; line-height: 1.5; }
+  a { color: #000; }
+  img, iframe { display: block; max-width: 100%; }
+  .meta { color: #666; }
+</style>

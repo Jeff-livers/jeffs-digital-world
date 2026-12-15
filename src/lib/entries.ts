@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { RESERVED_SLUGS } from './vocab';
+import { byWhen } from './when';
 
 export type Entry = CollectionEntry<'entries'>;
 
@@ -40,3 +41,23 @@ export async function getAllEntries(): Promise<Entry[]> {
 }
 
 export const published = (all: Entry[]) => all.filter((e) => e.data.visibility === 'published');
+
+// Published entries whose part_of is this slug, newest first.
+export const piecesOf = (all: Entry[], slug: string) =>
+  published(all).filter((e) => e.data.part_of?.id === slug).sort(byWhen);
+
+export const isThread = (all: Entry[], e: Entry) => piecesOf(all, e.id).length > 0;
+
+// Plan §6: an explicit layout wins; otherwise thread → kind/relation → wall label.
+export function resolveLayout(all: Entry[], e: Entry) {
+  const { layout, kind, relation } = e.data;
+  if (layout !== 'auto') return layout;
+  if (isThread(all, e)) return 'thread';
+  if (kind === 'video' || kind === 'web-art') return 'thing-itself';
+  if ((kind === 'writing' || kind === 'photo') && relation === 'made') return 'thing-itself';
+  return 'wall-label';
+}
+
+// The media rule (plan §3): YouTube URL → video, anything else that passed the schema → image.
+export const mediaType = (item: string) =>
+  /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(item) ? 'video' : 'image';

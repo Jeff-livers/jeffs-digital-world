@@ -1,0 +1,18 @@
+---
+// Embedded YouTube video (privacy-enhanced domain). Falls back to a plain link if no video ID is found.
+interface Props { url: string; title: string }
+const { url, title } = Astro.props;
+const u = new URL(url);
+const id = u.hostname === 'youtu.be'
+  ? u.pathname.slice(1)
+  : u.searchParams.get('v') ?? u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
+---
+{id
+  ? <iframe
+      src={`https://www.youtube-nocookie.com/embed/${id}`}
+      title={title}
+      width="640" height="360" style="width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0;"
+      loading="lazy"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen></iframe>
+  : <p><a href={url}>{title} on YouTube</a></p>}

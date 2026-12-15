@@ -1,0 +1,54 @@
+---
+// One entry page (spec §12.1). Drafts never get a page.
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WallLabel from '../components/layouts/WallLabel.astro';
+import ThingItself from '../components/layouts/ThingItself.astro';
+import Thread from '../components/layouts/Thread.astro';
+import { getAllEntries, published, piecesOf, resolveLayout, type Entry } from '../lib/entries';
+
+export async function getStaticPaths() {
+  const all = await getAllEntries();
+  return published(all).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+const all = await getAllEntries();
+const d = entry.data;
+
+// "part of" only links to a published thread.
+const parent = published(all).find((e) => e.id === d.part_of?.id);
+// Pieces with no status show their thread's status (spec §19 default).
+const status = d.status ?? parent?.data.status;
+const pieces = piecesOf(all, entry.id);
+const layout = resolveLayout(all, entry);
+
+const { Content } = await render(entry);
+const hasStory = !!entry.body?.trim();
+
+// Custom layout: src/custom/<slug>.astro if it exists, else wall label.
+const customs = import.meta.glob<{ default: any }>('../custom/*.astro', { eager: true });
+const Custom = layout === 'custom' ? customs[`../custom/${entry.id}.astro`]?.default : undefined;
+const props = { entry, Content, hasStory, status, pieces };
+---
+<Base title={d.title}>
+  <p><a href="/" id="back">← home</a></p>
+
+  {Custom ? <Custom {...props} />
+    : layout === 'thing-itself' ? <ThingItself {...props} />
+    : layout === 'thread' ? <Thread {...props} />
+    : <WallLabel {...props} />}
+
+  {parent && <p><a href={`/${parent.id}`}>part of {parent.data.title} →</a></p>}
+  {/* "appears in: [collections]" goes here (Milestone 5). */}
+  <p><a href="/everything">see everything →</a></p>
+
+  <script is:inline>
+    // Back link: to the referring page if it's on this site, else Home (spec §12.1).
+    if (document.referrer && new URL(document.referrer).origin === location.origin && document.referrer !== location.href) {
+      const back = document.getElementById('back');
+      back.href = document.referrer;
+      back.textContent = '← back';
+    }
+  </script>
+</Base>

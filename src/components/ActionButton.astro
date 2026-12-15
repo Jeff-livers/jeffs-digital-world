@@ -1,0 +1,7 @@
+---
+// The action: a button-like link that takes the visitor off the page (spec §5.3).
+import type { Entry } from '../lib/entries';
+interface Props { action: Entry['data']['action'] }
+const { action } = Astro.props;
+---
+{action && <p><a href={action.link} style="display: inline-block; border: 1px solid #000; padding: 0.25rem 0.75rem; text-decoration: none;">{action.text} ↗</a></p>}

@@ -8,3 +8,6 @@ Running decisions and reminders from build sessions. Not a spec; `SPEC.md` and `
 - **Milestone 11, old site files:** before merging to `main`, remove the old site files at the repo root (`index.html`, `art/`, `videos/`, `friends/`, `projects.json`, `favicon.png`, `jeffs-digital-world-title.png`, `README.md`, `_site/`, `_broken-syncthing-copy/`). **Only with Jeff's OK.** Until then, leave them alone.
 - **Milestone 11, People:** Ask Meg and Patrick before launch (Milestone 11).
 - **Old Eleventy redesign:** saved on GitHub as the `redesign-old` branch.
+- **Milestone 3, needs Jeff:** `salida-slackline-club-website` has no `action` link, so its block on the thread page has no "Visit the site" button (spec §12.5 click path). Add the URL (probably salidaslacklineclub.com).
+- **Milestone 3, nav:** the nav is exactly `everything · collections` (spec §13.1, "tiny"). There's no site-name link to Home; the back link on entry pages covers it. Decide during the design pass whether the site name should link Home.
+- **Milestone 3, builder choices to confirm:** pieces with no status show their thread's status (spec §19 default); on "thing itself" pages, if `media` is set the `picture` isn't shown separately; thread pages also show the thread's own people and action if set.

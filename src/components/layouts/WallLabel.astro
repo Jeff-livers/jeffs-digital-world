@@ -1,0 +1,21 @@
+---
+// Layout A: wall label (spec §12.1). Every block disappears when empty; no picture → title on top.
+import Media from '../Media.astro';
+import ActionButton from '../ActionButton.astro';
+import { label } from '../../lib/vocab';
+import { whenText } from '../../lib/when';
+import type { Entry } from '../../lib/entries';
+interface Props { entry: Entry; Content: any; hasStory: boolean; status?: string }
+const { entry, Content, hasStory, status } = Astro.props;
+const d = entry.data;
+const items = [d.picture, ...d.media].filter((x): x is string => !!x);
+const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)].filter(Boolean);
+---
+<Media items={items} title={d.title} />
+<h1>{d.title}</h1>
+<p class="meta">{meta.join(' · ')}</p>
+{d.one_line && <p>{d.one_line}</p>}
+{d.materials && <p>Materials: {d.materials}</p>}
+{hasStory && <Content />}
+{d.people.length > 0 && <p>with {new Intl.ListFormat('en').format(d.people)}</p>}
+<ActionButton action={d.action} />

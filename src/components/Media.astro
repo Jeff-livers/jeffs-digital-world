@@ -1,0 +1,10 @@
+---
+// An entry's picture and/or media items: YouTube links embed, images show.
+import YouTube from './YouTube.astro';
+import { mediaType } from '../lib/entries';
+interface Props { items: string[]; title: string }
+const { items, title } = Astro.props;
+---
+{items.map((item) => mediaType(item) === 'video'
+  ? <YouTube url={item} title={title} />
+  : <p><img src={item} alt={title} /></p>)}
