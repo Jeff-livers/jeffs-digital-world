@@ -1,0 +1,254 @@
+# Pages CMS config (plan §8). Docs: https://pagescms.org/docs/configuration/
+# Strict lists (kind, where, status, ...) are copied from src/lib/vocab.ts.
+# Adding a kind or place means editing BOTH files (see README).
+
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: entries
+    label: Entries
+    type: collection
+    path: src/content/entries
+    format: yaml-frontmatter
+    subfolders: false
+    # The filename is the slug and permanent address: made from the title once, on creation.
+    filename: '{primary}.md'
+    operations:
+      rename: false
+    fields:
+      # Required (a draft needs these four, plus `added`, which fills itself in)
+      - name: title
+        type: string
+        required: true
+      - name: year
+        type: number
+        required: true
+        options: { min: 1900, max: 2100, step: 1 }
+      - name: kind
+        type: select
+        required: true
+        options:
+          values:
+            - website
+            - { value: web-art, label: web art }
+            - app
+            - video
+            - writing
+            - zine
+            - print
+            - cutout
+            - photo
+            - music
+            - game
+            - { value: physical-build, label: physical build }
+            - trip
+            - club
+            - campaign
+      - name: relation
+        type: select
+        required: true
+        options:
+          values: [made, loved]
+      - name: added
+        type: date
+        required: true
+        description: Filled in with today's date on creation. Leave it alone.
+        options: { format: yyyy-MM-dd }
+
+      # Needed to publish
+      - name: one_line
+        label: One line
+        type: string
+        description: Required to publish.
+      - name: visibility
+        type: select
+        default: draft
+        options:
+          values: [draft, published]
+
+      # Optional
+      - name: season
+        type: select
+        description: Pick a season OR a month, not both.
+        options:
+          values: [spring, summer, fall, winter]
+      - name: month
+        type: number
+        description: 1 = January … 12 = December. Pick a season OR a month, not both.
+        options: { min: 1, max: 12, step: 1 }
+      - name: day
+        type: number
+        description: Only with a month.
+        options: { min: 1, max: 31, step: 1 }
+      - name: status
+        type: select
+        description: Only for things that have a life. Leave blank otherwise.
+        options:
+          values: [half-baked, ongoing, resting]
+      - name: part_of
+        label: Part of
+        type: string
+        description: The slug (filename without .md) of the thread this belongs to, e.g. `salida-slackline-club`.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Lowercase letters, digits and hyphens only
+      - name: where
+        type: select
+        options:
+          values:
+            - { value: san-diego, label: San Diego }
+            - { value: salida, label: Salida }
+            - { value: denver, label: Denver }
+            - { value: on-the-road, label: on the road }
+      - name: materials
+        type: string
+      - name: people
+        type: string
+        list: true
+      - name: topics
+        type: string
+        list: true
+        description: Lowercase words.
+      - name: picture
+        type: image
+      - name: media
+        type: string
+        list: true
+        description: Each item is a YouTube link, or an image path like `/media/photo.jpg` (upload it in Media first). PDFs go in Action.
+        pattern:
+          regex: '^(https://(www\.)?(youtube\.com|youtu\.be)/.+|/media/.+\.(jpe?g|png|gif|webp|JPE?G|PNG|GIF|WEBP))$'
+          message: Must be a YouTube link or a /media/ image (.jpg, .png, .gif, .webp)
+      - name: action
+        type: object
+        description: A button that leaves the page. Fill both or neither.
+        fields:
+          - name: text
+            type: string
+            required: true
+          - name: link
+            type: string
+            required: true
+            description: A full https:// URL, or a path on this site starting with /
+            pattern:
+              regex: '^(https?://|/).*'
+              message: Start with https:// or /
+      - name: layout
+        type: select
+        default: auto
+        options:
+          values: [auto, wall-label, thing-itself, thread, custom]
+      - name: body
+        label: Story
+        type: rich-text
+
+  - name: collections
+    label: Collections
+    type: collection
+    path: src/content/collections
+    format: yaml
+    subfolders: false
+    filename: '{primary}.yml'
+    operations:
+      rename: false
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: intro
+        type: text
+        required: true
+      - name: mode
+        type: select
+        required: true
+        options:
+          values: [rule, picks]
+      - name: rule
+        type: object
+        description: For mode "rule". Every published entry matching ALL of these.
+        fields:
+          - name: kind
+            type: select
+            options:
+              multiple: true
+              values:
+                - website
+                - { value: web-art, label: web art }
+                - app
+                - video
+                - writing
+                - zine
+                - print
+                - cutout
+                - photo
+                - music
+                - game
+                - { value: physical-build, label: physical build }
+                - trip
+                - club
+                - campaign
+          - name: relation
+            type: select
+            options:
+              values: [made, loved]
+          - name: status
+            type: select
+            options:
+              values: [half-baked, ongoing, resting]
+          - name: where
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: san-diego, label: San Diego }
+                - { value: salida, label: Salida }
+                - { value: denver, label: Denver }
+                - { value: on-the-road, label: on the road }
+          - name: topic
+            type: string
+          # default: null keeps these out of the file unless switched on.
+          # Switched on then off saves `false`, which means "only entries WITHOUT pieces/people".
+          - name: has_pieces
+            label: Only threads (has pieces)
+            type: boolean
+            default: null
+          - name: has_people
+            label: Only entries with people
+            type: boolean
+            default: null
+      - name: picks
+        type: string
+        list: true
+        description: For mode "picks". Entry slugs (filename without .md), in order.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Lowercase letters, digits and hyphens only
+
+  - name: home
+    label: Home
+    type: file
+    path: src/content/home.yml
+    format: yaml
+    operations:
+      delete: false
+    fields:
+      - name: home
+        label: Home
+        type: object
+        required: true
+        fields:
+          - name: favorites
+            type: string
+            list: { min: 1 }
+            description: Entry slugs (filename without .md), in order.
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: Lowercase letters, digits and hyphens only
+          - name: rooms
+            type: string
+            list: { min: 1 }
+            description: Collection slugs (filename without .yml), in order.
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: Lowercase letters, digits and hyphens only
