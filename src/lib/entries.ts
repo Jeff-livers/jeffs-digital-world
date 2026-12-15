@@ -3,11 +3,12 @@ import { RESERVED_SLUGS } from './vocab';
 import { byWhen } from './when';
 
 export type Entry = CollectionEntry<'entries'>;
+export type Collection = CollectionEntry<'collectionsCol'>;
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // Hard build errors (plan §5). Throws on the first problem.
-function validateAll(all: Entry[]) {
+function validateAll(all: Entry[], cols: Collection[]) {
   const bySlug = new Map(all.map((e) => [e.id, e]));
 
   for (const e of all) {
@@ -26,19 +27,30 @@ function validateAll(all: Entry[]) {
       seen.add(p);
     }
   }
+
+  for (const c of cols) {
+    for (const pick of c.data.picks ?? []) {
+      if (!bySlug.has(pick.id)) throw new Error(`Collection "${c.id}": picks "${pick.id}", which doesn't exist`);
+    }
+  }
 }
 
-let cache: Entry[] | undefined;
+let cache: { entries: Entry[]; cols: Collection[] } | undefined;
 
-// The only way pages get entries, so validation always runs.
-export async function getAllEntries(): Promise<Entry[]> {
+async function load() {
   if (!cache) {
-    const all = await getCollection('entries');
-    validateAll(all);
-    cache = all;
+    const entries = await getCollection('entries');
+    const cols = await getCollection('collectionsCol');
+    validateAll(entries, cols);
+    cache = { entries, cols };
   }
   return cache;
 }
+
+// The only ways pages get entries and collections, so validation always runs.
+export const getAllEntries = async () => (await load()).entries;
+export const getAllCollections = async () =>
+  [...(await load()).cols].sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 export const published = (all: Entry[]) => all.filter((e) => e.data.visibility === 'published');
 

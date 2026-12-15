@@ -1,0 +1,5 @@
+title: Paper
+intro: Zines, prints and cutouts.
+mode: rule
+rule:
+  kind: [zine, print, cutout]

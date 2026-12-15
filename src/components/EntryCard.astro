@@ -1,0 +1,15 @@
+---
+// An entry as a card on a collection page (spec §12.2): picture if set, title, When · kind, one line.
+import { label } from '../lib/vocab';
+import { whenText } from '../lib/when';
+import type { Entry } from '../lib/entries';
+interface Props { entry: Entry }
+const { entry } = Astro.props;
+const d = entry.data;
+---
+<li>
+  {d.picture && <img src={d.picture} alt={d.title} />}
+  <a href={`/${entry.id}`}>{d.title}</a>
+  <p class="meta">{whenText(entry)} · {label(d.kind)}</p>
+  {d.one_line && <p>{d.one_line}</p>}
+</li>

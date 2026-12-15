@@ -1,7 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
-import { KINDS, RELATIONS, STATUSES, PLACES, SEASONS, LAYOUTS } from './lib/vocab';
+import { KINDS, RELATIONS, STATUSES, PLACES, SEASONS, LAYOUTS, VISIBILITIES, COLLECTION_MODES } from './lib/vocab';
 
 const daysIn = (y: number, m: number) => new Date(y, m, 0).getDate();
 const isLink = (v: string) => /^https?:\/\//.test(v) || v.startsWith('/');
@@ -35,7 +35,7 @@ const entries = defineCollection({
     media: z.array(z.string().refine(isMedia, 'Media must be a YouTube URL or a /media/ image')).default([]),
     action: z.object({ text: z.string(), link: z.string().refine(isLink, 'Link must be https://… or start with /') }).optional(),
     layout: z.enum(LAYOUTS).default('auto'),
-    visibility: z.enum(['draft', 'published']).default('draft'),
+    visibility: z.enum(VISIBILITIES).default('draft'),
     added: z.coerce.date(),
   }).superRefine((e, ctx) => {
     if (e.season && e.month) ctx.addIssue({ code: 'custom', message: 'Pick a season OR a month, not both' });
@@ -45,5 +45,29 @@ const entries = defineCollection({
   }),
 });
 
-// collectionsCol and home are added in milestones 5 and 6, with their real files.
-export const collections = { entries };
+// A collection: a saved view of entries (spec §9). Rule = every published entry matching
+// ALL conditions; picks = these entries, in this order. The filename is the slug (/c/<slug>).
+const collectionsCol = defineCollection({
+  loader: glob({ pattern: '**/*.yml', base: './src/content/collections' }),
+  schema: z.object({
+    title: z.string().min(1),
+    intro: z.string(),
+    mode: z.enum(COLLECTION_MODES),
+    rule: z.object({
+      kind: z.array(z.enum(KINDS)).optional(),
+      relation: z.enum(RELATIONS).optional(),
+      status: z.enum(STATUSES).optional(),
+      where: z.array(z.enum(PLACES)).optional(),
+      topic: z.string().optional(),
+      has_pieces: z.boolean().optional(),   // for the Threads collection
+      has_people: z.boolean().optional(),   // for Friends' websites
+    }).optional(),
+    picks: z.array(reference('entries')).optional(),
+  }).superRefine((c, ctx) => {
+    if (c.mode === 'rule' && !c.rule) ctx.addIssue({ code: 'custom', message: 'A rule collection needs a rule' });
+    if (c.mode === 'picks' && !c.picks?.length) ctx.addIssue({ code: 'custom', message: 'A picks collection needs picks' });
+  }),
+});
+
+// home is added in milestone 6, with its real file.
+export const collections = { entries, collectionsCol };

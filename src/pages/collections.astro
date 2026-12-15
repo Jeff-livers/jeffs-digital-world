@@ -1,0 +1,24 @@
+---
+// Collections index (spec §12.3): every collection with its intro and count.
+import Base from '../layouts/Base.astro';
+import { getAllEntries, getAllCollections } from '../lib/entries';
+import { resolveCollection } from '../lib/collections';
+
+const all = await getAllEntries();
+const cols = await getAllCollections();
+---
+<Base title="Collections">
+  <h1>Collections</h1>
+  <ul>
+    {cols.map((c) => (
+      <li>
+        <a href={`/c/${c.id}`}>{c.data.title}</a> <span class="meta">({resolveCollection(all, c).length})</span>
+        <p>{c.data.intro}</p>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  ul { list-style: none; padding: 0; }
+</style>

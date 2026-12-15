@@ -5,7 +5,8 @@ import Base from '../layouts/Base.astro';
 import WallLabel from '../components/layouts/WallLabel.astro';
 import ThingItself from '../components/layouts/ThingItself.astro';
 import Thread from '../components/layouts/Thread.astro';
-import { getAllEntries, published, piecesOf, resolveLayout, type Entry } from '../lib/entries';
+import { getAllEntries, getAllCollections, published, piecesOf, resolveLayout, type Entry } from '../lib/entries';
+import { collectionsContaining } from '../lib/collections';
 
 export async function getStaticPaths() {
   const all = await getAllEntries();
@@ -22,6 +23,7 @@ const parent = published(all).find((e) => e.id === d.part_of?.id);
 const status = d.status ?? parent?.data.status;
 const pieces = piecesOf(all, entry.id);
 const layout = resolveLayout(all, entry);
+const appearsIn = collectionsContaining(all, await getAllCollections(), entry);
 
 const { Content } = await render(entry);
 const hasStory = !!entry.body?.trim();
@@ -40,7 +42,9 @@ const props = { entry, Content, hasStory, status, pieces };
     : <WallLabel {...props} />}
 
   {parent && <p><a href={`/${parent.id}`}>part of {parent.data.title} →</a></p>}
-  {/* "appears in: [collections]" goes here (Milestone 5). */}
+  {appearsIn.length > 0 && (
+    <p>appears in: {appearsIn.map((c, i) => <>{i > 0 && ' · '}<a href={`/c/${c.id}`}>{c.data.title}</a></>)}</p>
+  )}
   <p><a href="/everything">see everything →</a></p>
 
   <script is:inline>

@@ -1,0 +1,27 @@
+---
+// One collection (spec §12.2): title → intro → its entries as cards → back link to Home.
+import Base from '../../layouts/Base.astro';
+import EntryCard from '../../components/EntryCard.astro';
+import { getAllEntries, getAllCollections, type Collection } from '../../lib/entries';
+import { resolveCollection } from '../../lib/collections';
+
+export async function getStaticPaths() {
+  const cols = await getAllCollections();
+  return cols.map((collection) => ({ params: { slug: collection.id }, props: { collection } }));
+}
+
+const { collection } = Astro.props as { collection: Collection };
+const entries = resolveCollection(await getAllEntries(), collection);
+---
+<Base title={collection.data.title}>
+  <h1>{collection.data.title}</h1>
+  <p>{collection.data.intro}</p>
+  <ul>
+    {entries.map((entry) => <EntryCard entry={entry} />)}
+  </ul>
+  <p><a href="/">← home</a></p>
+</Base>
+
+<style>
+  ul { list-style: none; padding: 0; }
+</style>

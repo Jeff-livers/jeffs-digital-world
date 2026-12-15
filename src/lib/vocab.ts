@@ -7,6 +7,8 @@ export const RELATIONS = ['made','loved'] as const;
 export const STATUSES = ['half-baked','ongoing','resting'] as const;
 export const SEASONS = ['spring','summer','fall','winter'] as const;
 export const LAYOUTS = ['auto','wall-label','thing-itself','thread','custom'] as const;
+export const VISIBILITIES = ['draft','published'] as const;
+export const COLLECTION_MODES = ['rule','picks'] as const;
 export const RESERVED_SLUGS = ['everything','collections','c','media','404','about','_astro'];
 
 export const LABELS: Record<string,string> = {
