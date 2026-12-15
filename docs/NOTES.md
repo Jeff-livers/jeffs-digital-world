@@ -20,10 +20,13 @@ Running decisions and reminders from build sessions. Not a spec; `SPEC.md` and `
 
 ## Waiting on Jeff (from the 2026-12-14 milestone run)
 
-- **Milestone 10, 7 of 9 acceptance tests pass** (see `docs/ACCEPTANCE.md`). Tests 8 and 9 fail because the spec and plan disagree; they need your decision, not a code fix:
+- **DECIDED 2026-12-14:** drafts still need title, year, kind and relation (option B; make those required in the Pages CMS form), and deleting a thread keeps the hard error (option a). Spec reworded to match; all 9 acceptance tests now pass. Original write-up kept below for the record.
+- **Milestone 10, 7 of 9 acceptance tests passed at first** (see `docs/ACCEPTANCE.md`). Tests 8 and 9 failed because the spec and plan disagreed:
   - **Test 8, drafts:** spec §5 says a draft can be saved with *any* field missing, but plan §4's schema requires `year`, `kind`, `relation` and `added` even on drafts. Options: (A, recommended by the builder) make year/kind/relation required only to publish, like `one_line`; `added` stays required and the form fills in today. (B) Keep the schema and make those fields required in the Pages CMS form.
   - **Test 9, deleting a thread:** spec §20 says the pieces' Part of "is cleared"; plan §5 makes a `part_of` to a missing entry a hard build error, and a static build can't clear it on its own. Options: (a, recommended by both builder and reviewer) keep the hard error and reword the spec: clear `part_of` on the pieces first, or set the thread to draft instead of deleting it. (b) Treat a missing parent as blank, with only a `npm run check` warning; this loses the typo check. (c) See if Pages CMS can handle it (Milestone 7).
   - Re-run tests 1 and 8 after Milestone 7: a new kind also needs adding to `.pages.yml`, and "can be saved" is really a CMS question.
 - **Milestone 7 (Pages CMS) needs:** your sign-in to connect Pages CMS to GitHub. Checklist: the `home` form must be one `home` object holding two lists (see the Milestone 6 note); select options copied from `vocab.ts` (also `VISIBILITIES`, `COLLECTION_MODES`); confirm filename-from-title only on creation and what happens on duplicates (plan §8); confirm Cloudflare uses Node 22 (above).
 - **Milestone 9 (redirects) needs:** the list of old URLs from jeffsdigitalworld.com **and** My Half-Baked Ideas, plus where each should go.
 - **Milestone 11:** review the site, then the clean-up and consent items above.
+- **DONE 2026-12-14:** links added from Jeff for the Slackline Club website, Free Plants and What I'm Listening To (button text "Visit the site"), and the Mt. Antero YouTube link. Fishbowl's site is still in progress, so it has no link yet.
+- **Milestone 9, old URLs found on `main`:** `/` , `/videos`, `/friends`, `/art`. Jeff needs to say where each should point. My Half-Baked Ideas is its own domain (myhalfbakedideas.com), so its redirects depend on how that domain is set up.

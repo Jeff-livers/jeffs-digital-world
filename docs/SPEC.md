@@ -97,7 +97,7 @@ Videos play on their entry page. Web art, writing and images show on their entry
 The river is a factual record, sorted by fixed facts. Anything about what *matters now* (favorites, current work, featured items) is handled by Home and collections, never by bending the river.
 
 ### 3.8 Low friction at intake
-Required fields are few. Optional fields may always be blank. Nothing should ever force Jeff to make a judgment call just to add something (e.g., "is this project done?"). Anything can be **saved as a private draft** with fields missing; the bar for publishing is still low (§5.1).
+Required fields are few. Optional fields may always be blank. Nothing should ever force Jeff to make a judgment call just to add something (e.g., "is this project done?"). Anything can be **saved as a private draft** with only the basics (title, year, kind, relation); the bar for publishing is still low (§5.1).
 
 ---
 
@@ -130,7 +130,7 @@ Words to avoid because they caused confusion: **"label"** for the action button 
 
 Every entry has the same fields. Required fields come first. Optional fields may always be left blank, and a blank optional field must never break a page.
 
-**Required means required to publish, not to save.** A draft can be saved with any field missing (§5.2, Visibility).
+**Saving a draft needs only Title, the year, Kind and Relation.** The one line (and everything else) is required only to publish (§5.2, Visibility). *(Decided Dec 14, 2026: Jeff chose to require year, kind and relation even on drafts.)*
 
 ### 5.1 Required fields
 
@@ -520,7 +520,7 @@ Remaining ties: date added, newest first. Newest first, a year reads: August 6 �
 1. Write the **one line** first.
 2. Fill Title, When (at least the year), Kind, Relation.
 3. Optionally: Status, Part of, Where, Materials, People, Topics, Story, Media, Action.
-4. Save. Entries save as **drafts** by default, with any fields missing.
+4. Save. Entries save as **drafts** by default; a draft needs only title, year, kind and relation.
 5. Publish when ready (requires the required fields). It is now in the river and in every rule-based collection it matches. Nothing else needs to change.
 
 The intake form should: show required fields first and keep optional fields collapsed; use dropdowns for strict fields, with an explicit "+ add a new kind" option; offer existing places as suggestions; list existing entries in the "Part of" dropdown (any entry can be a parent, but never the entry itself or one of its own pieces); accept topics as comma-separated text; **suggest existing names** when entering People, so spellings stay consistent; offer a Save draft action separate from Publish.
@@ -679,7 +679,7 @@ These are deliberately undecided. Each has a recommended default so building isn
 - [ ] Any entry can be a thread; thread pages show their own media, then all pieces inline (videos playable, images visible, website buttons direct) with links to each piece's page.
 - [ ] Piece pages link to their thread.
 - [ ] Everything page lists all published entries, threads included, grouped by year, newest first, with pieces indented beneath nearby threads, "part of" labels otherwise, and filters for relation, kind, where, year and people.
-- [ ] Entries can be saved as private drafts with fields missing; drafts never appear on the site; publishing enforces required fields.
+- [ ] Entries can be saved as private drafts with only title, year, kind and relation; drafts never appear on the site; publishing enforces required fields.
 - [ ] Collections support rule mode and picks mode; an entry can appear in many collections; collection pages show title, intro and entries.
 - [ ] Entry pages list the collections they appear in.
 - [ ] Home shows favorites, chosen collections, "What I'm up to" (status = ongoing) and "Lately" (most recently added), plus a link to Everything.
@@ -694,7 +694,7 @@ These are deliberately undecided. Each has a recommended default so building isn
 |---|---|
 | Two entries with identical titles | Unique, immutable IDs; collision-safe slugs (suffix added) |
 | An entry becoming its own parent, or a loop (A part of B part of A) | `Part of` cannot point to the entry itself or to any of its own pieces |
-| Deleting a thread | Its pieces stay intact; their `Part of` is cleared |
+| Deleting a thread | The build refuses while any piece still points to it, and names the piece to fix. Clear `Part of` on the pieces first, or set the thread to draft instead. Pieces stay intact either way. *(Decided Dec 14, 2026.)* |
 | Inconsistent spelling of people's names | Suggest existing names when entering People |
 | Visitor arrives directly at an entry | Back link defaults to Home |
 | An entry slug collides with a site page | Reserved-slug list (§13.2); using one is an error |
@@ -710,8 +710,8 @@ These are deliberately undecided. Each has a recommended default so building isn
 5. **Blank-fields test:** an entry with only the required fields renders cleanly on every page type.
 6. **Rename-safety test:** renaming or deleting a collection doesn't change any entry or its address.
 7. **Becomes-a-thread test:** add a piece to an existing entry. The entry stays in Everything, with the piece shown beneath it.
-8. **Draft test:** an incomplete entry can be saved; it appears nowhere on the site until published.
-9. **Delete-thread test:** delete a thread; its pieces remain, published and intact, with no broken "part of" links.
+8. **Draft test:** an incomplete entry (title, year, kind and relation only) can be saved; it appears nowhere on the site until published.
+9. **Delete-thread test:** delete a thread whose pieces still point to it: the build refuses and names a piece to fix. Clear their `Part of` (or set the thread to draft instead): the pieces remain, published and intact, with no broken "part of" links.
 
 ---
 
@@ -734,7 +734,7 @@ These are deliberately undecided. Each has a recommended default so building isn
 ```
 ENTRY
 ─────────────────────────────────────────────
-REQUIRED (to publish; drafts can be saved with anything missing)
+REQUIRED (to publish; a draft needs only title, year, kind and relation)
 Title        what a visitor would call it → permanent address
 When         when it started (or found): year required;
              + season OR month (optional); + day (only with a month)

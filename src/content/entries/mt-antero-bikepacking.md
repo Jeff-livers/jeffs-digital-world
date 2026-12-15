@@ -8,7 +8,8 @@ where: salida
 people:
   - Patrick
 topics: []
-media: []
+media:
+  - https://www.youtube.com/watch?v=ALMd0CYDsBs
 layout: auto
 visibility: published
 added: 2026-12-06

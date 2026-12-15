@@ -8,6 +8,9 @@ where: salida
 people: []
 topics: []
 media: []
+action:
+  text: Visit the site
+  link: https://what-im-listening-to.pages.dev/
 layout: auto
 visibility: published
 added: 2026-12-06

@@ -11,6 +11,9 @@ people: []
 topics:
   - slackline
 media: []
+action:
+  text: Visit the site
+  link: https://salidaslacklineclub.com/
 layout: auto
 visibility: published
 added: 2026-12-06
