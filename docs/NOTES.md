@@ -30,3 +30,4 @@ Running decisions and reminders from build sessions. Not a spec; `SPEC.md` and `
 - **Milestone 11:** review the site, then the clean-up and consent items above.
 - **DONE 2026-12-14:** links added from Jeff for the Slackline Club website, Free Plants and What I'm Listening To (button text "Visit the site"), and the Mt. Antero YouTube link. Fishbowl's site is still in progress, so it has no link yet.
 - **Milestone 9, old URLs found on `main`:** `/` , `/videos`, `/friends`, `/art`. Jeff needs to say where each should point. My Half-Baked Ideas is its own domain (myhalfbakedideas.com), so its redirects depend on how that domain is set up.
+- **Decided 2026-12-14 (Jeff, side chat):** action buttons open in a new tab (`target="_blank" rel="noopener"`, plus hidden "(opens in a new tab)" text for screen readers). Every other link stays in the same tab. The spec doesn't say anything about link targets.

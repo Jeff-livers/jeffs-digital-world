@@ -3,5 +3,6 @@
 import type { Entry } from '../lib/entries';
 interface Props { action: Entry['data']['action'] }
 const { action } = Astro.props;
+// Opens in a new tab (Jeff's decision, 2026-12-14); the hidden text tells screen readers.
 ---
-{action && <p><a href={action.link} style="display: inline-block; border: 1px solid #000; padding: 0.25rem 0.75rem; text-decoration: none;">{action.text} ↗</a></p>}
+{action && <p><a href={action.link} target="_blank" rel="noopener" style="display: inline-block; border: 1px solid #000; padding: 0.25rem 0.75rem; text-decoration: none;">{action.text} ↗<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;"> (opens in a new tab)</span></a></p>}
