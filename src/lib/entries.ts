@@ -4,11 +4,12 @@ import { byWhen } from './when';
 
 export type Entry = CollectionEntry<'entries'>;
 export type Collection = CollectionEntry<'collectionsCol'>;
+export type Home = CollectionEntry<'home'>;
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // Hard build errors (plan §5). Throws on the first problem.
-function validateAll(all: Entry[], cols: Collection[]) {
+function validateAll(all: Entry[], cols: Collection[], homes: Home[]) {
   const bySlug = new Map(all.map((e) => [e.id, e]));
 
   for (const e of all) {
@@ -33,16 +34,27 @@ function validateAll(all: Entry[], cols: Collection[]) {
       if (!bySlug.has(pick.id)) throw new Error(`Collection "${c.id}": picks "${pick.id}", which doesn't exist`);
     }
   }
+
+  const home = homes.find((h) => h.id === 'home');
+  if (!home) throw new Error('Home: src/content/home.yml is missing or has no "home:" block');
+  const colSlugs = new Set(cols.map((c) => c.id));
+  for (const f of home.data.favorites) {
+    if (!bySlug.has(f.id)) throw new Error(`Home: favorite "${f.id}" doesn't exist`);
+  }
+  for (const r of home.data.rooms) {
+    if (!colSlugs.has(r.id)) throw new Error(`Home: room "${r.id}" isn't a collection`);
+  }
 }
 
-let cache: { entries: Entry[]; cols: Collection[] } | undefined;
+let cache: { entries: Entry[]; cols: Collection[]; home: Home } | undefined;
 
 async function load() {
   if (!cache) {
     const entries = await getCollection('entries');
     const cols = await getCollection('collectionsCol');
-    validateAll(entries, cols);
-    cache = { entries, cols };
+    const homes = await getCollection('home');
+    validateAll(entries, cols, homes);
+    cache = { entries, cols, home: homes.find((h) => h.id === 'home')! };
   }
   return cache;
 }
@@ -52,7 +64,15 @@ export const getAllEntries = async () => (await load()).entries;
 export const getAllCollections = async () =>
   [...(await load()).cols].sort((a, b) => a.data.title.localeCompare(b.data.title));
 
+export const getHome = async () => (await load()).home;
+
 export const published = (all: Entry[]) => all.filter((e) => e.data.visibility === 'published');
+
+// "Lately" on Home: the most recently added published entries, newest first; ties by slug.
+export const lately = (all: Entry[], n = 4) =>
+  published(all)
+    .sort((a, b) => b.data.added.getTime() - a.data.added.getTime() || a.id.localeCompare(b.id))
+    .slice(0, n);
 
 // Published entries whose part_of is this slug, newest first.
 export const piecesOf = (all: Entry[], slug: string) =>

@@ -1,6 +1,6 @@
 import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 import { KINDS, RELATIONS, STATUSES, PLACES, SEASONS, LAYOUTS, VISIBILITIES, COLLECTION_MODES } from './lib/vocab';
 
 const daysIn = (y: number, m: number) => new Date(y, m, 0).getDate();
@@ -69,5 +69,14 @@ const collectionsCol = defineCollection({
   }),
 });
 
-// home is added in milestone 6, with its real file.
-export const collections = { entries, collectionsCol };
+// Home (spec §10): favorites (entries, in order) and rooms (collections, in order).
+// The file() loader reads a YAML object whose keys become IDs, so home.yml holds one key, `home:`.
+const home = defineCollection({
+  loader: file('./src/content/home.yml'),
+  schema: z.object({
+    favorites: z.array(reference('entries')),
+    rooms: z.array(reference('collectionsCol')),
+  }),
+});
+
+export const collections = { entries, collectionsCol, home };

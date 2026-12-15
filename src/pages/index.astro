@@ -1,19 +1,68 @@
 ---
-// Placeholder until Home (milestone 6). It exists so the build runs getAllEntries().
-import { getAllEntries, published } from '../lib/entries';
-const entries = published(await getAllEntries());
+// Home (spec §10): Favorites, the rooms, What I'm up to, Lately, and a link to Everything.
+// Each section disappears when it has nothing to show.
+import Base from '../layouts/Base.astro';
+import EntryCard from '../components/EntryCard.astro';
+import { getAllEntries, getAllCollections, getHome, published, lately } from '../lib/entries';
+import { resolveCollection } from '../lib/collections';
+
+const all = await getAllEntries();
+const cols = await getAllCollections();
+const home = await getHome();
+
+// Favorites in the order picked; drafts are left out.
+const pub = new Map(published(all).map((e) => [e.id, e]));
+const favorites = home.data.favorites.map((f) => pub.get(f.id)).filter((e) => !!e);
+
+const colsBySlug = new Map(cols.map((c) => [c.id, c]));
+const rooms = home.data.rooms.map((r) => colsBySlug.get(r.id)).filter((c) => !!c);
+
+const upTo = colsBySlug.get('up-to');
+const upToEntries = upTo ? resolveCollection(all, upTo) : [];
+
+const recent = lately(all);
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jeff's Digital World</title>
-  </head>
-  <body>
-    <h1>Jeff's Digital World</h1>
-    <ul>
-      {entries.map((e) => <li>{e.data.title}</li>)}
-    </ul>
-  </body>
-</html>
+<Base title="Jeff's Digital World">
+  <h1>Jeff's Digital World</h1>
+
+  {favorites.length > 0 && (
+    <section>
+      <h2>Favorites</h2>
+      <ul>{favorites.map((entry) => <EntryCard entry={entry} />)}</ul>
+    </section>
+  )}
+
+  {rooms.length > 0 && (
+    <section>
+      <h2>Rooms</h2>
+      <ul>
+        {rooms.map((c) => (
+          <li>
+            <a href={`/c/${c.id}`}>{c.data.title}</a>
+            <p>{c.data.intro}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {upTo && upToEntries.length > 0 && (
+    <section>
+      <h2><a href="/c/up-to">{upTo.data.title}</a></h2>
+      <ul>{upToEntries.map((entry) => <EntryCard entry={entry} />)}</ul>
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section>
+      <h2>Lately</h2>
+      <ul>{recent.map((entry) => <EntryCard entry={entry} />)}</ul>
+    </section>
+  )}
+
+  <p><a href="/everything">See everything →</a></p>
+</Base>
+
+<style>
+  ul { list-style: none; padding: 0; }
+</style>
