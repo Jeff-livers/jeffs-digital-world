@@ -19,11 +19,12 @@ export function whenText(e: Entry, short = false): string {
 
 export function sortKey(e: Entry): number {
   const { year, season, month, day } = e.data;
-  if (month) return year * 10000 + month * 100 + (day ?? 99);
+  // Month-only sorts after the dated entries of that month (spec §14.1: "August 6 → August → Summer").
+  if (month) return year * 10000 + month * 100 + (day ?? 0);
   if (season) return year * 10000 + MID_MONTH[season] * 100 + 98;
   return year * 10000;
 }
 
-// Newest first; ties by date added, newest first.
+// Newest first; ties by date added, newest first; then by slug so the order never shifts between builds.
 export const byWhen = (a: Entry, b: Entry) =>
-  sortKey(b) - sortKey(a) || b.data.added.getTime() - a.data.added.getTime();
+  sortKey(b) - sortKey(a) || b.data.added.getTime() - a.data.added.getTime() || a.id.localeCompare(b.id);

@@ -1,0 +1,79 @@
+---
+// Everything: the river (spec §11). Every published entry, newest first, grouped by year.
+// Filters run in the browser: every row is rendered and the script hides what doesn't match.
+import Base from '../layouts/Base.astro';
+import RiverRow from '../components/RiverRow.astro';
+import { getAllEntries, published, river } from '../lib/entries';
+import { KINDS, PLACES, RELATIONS, label } from '../lib/vocab';
+
+const all = await getAllEntries();
+const years = river(all);
+const pub = published(all);
+
+// Filter options: only values some published entry actually has, in vocab order.
+const has = (field: 'kind' | 'where' | 'relation', v: string) => pub.some((e) => e.data[field] === v);
+const filters = [
+  { name: 'relation', options: RELATIONS.filter((v) => has('relation', v)).map((v) => [v, label(v)]) },
+  { name: 'kind', options: KINDS.filter((v) => has('kind', v)).map((v) => [v, label(v)]) },
+  { name: 'where', options: PLACES.filter((v) => has('where', v)).map((v) => [v, label(v)]) },
+  { name: 'year', options: years.map((y) => [String(y.year), String(y.year)]) },
+  { name: 'people', options: [...new Set(pub.flatMap((e) => e.data.people))].sort().map((p) => [p, p]) },
+].filter((f) => f.options.length > 0);
+---
+<Base title="Everything">
+  <h1>Everything</h1>
+
+  <form id="filters">
+    {filters.map((f) => (
+      <label>
+        {f.name}{' '}
+        <select name={f.name}>
+          <option value="">all</option>
+          {f.options.map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </label>
+    ))}
+  </form>
+
+  {years.map((y) => (
+    <section class="year">
+      <h2>{y.year}</h2>
+      <ul>
+        {y.rows.map((row) => <RiverRow row={row} />)}
+      </ul>
+    </section>
+  ))}
+  <p id="none" hidden>Nothing matches.</p>
+
+  <script is:inline>
+    // Show rows matching every chosen filter; hide empty year groups. A piece whose
+    // thread is filtered out loses its indent and shows its full row ("part of", where).
+    const form = document.getElementById('filters');
+    function apply() {
+      const chosen = [...new FormData(form)].filter(([, v]) => v);
+      const rows = [...document.querySelectorAll('.row')];
+      for (const row of rows) {
+        row.hidden = !chosen.every(([k, v]) =>
+          k === 'people' ? JSON.parse(row.dataset.people).includes(v) : row.dataset[k] === v);
+      }
+      const depth = {}; // a thread's row always comes before its pieces' rows
+      for (const row of rows) {
+        const thread = row.dataset.thread && document.querySelector(`.row[data-slug="${row.dataset.thread}"]`);
+        depth[row.dataset.slug] = thread && !thread.hidden ? depth[thread.dataset.slug] + 1 : 0;
+        row.classList.toggle('indented', depth[row.dataset.slug] > 0);
+        row.style.setProperty('--depth', depth[row.dataset.slug]);
+      }
+      for (const year of document.querySelectorAll('.year')) {
+        year.hidden = !year.querySelector('.row:not([hidden])');
+      }
+      document.getElementById('none').hidden = rows.some((r) => !r.hidden);
+    }
+    form.addEventListener('change', apply);
+    apply();
+  </script>
+</Base>
+
+<style>
+  form { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+</style>

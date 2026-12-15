@@ -1,0 +1,42 @@
+---
+// One row of the river (spec §11): title · When · kind · where · loved · ongoing · part of.
+// Never the one line, topics, people, materials or pictures. Data attributes feed the filters.
+import { label } from '../lib/vocab';
+import { whenText } from '../lib/when';
+import type { RiverRow } from '../lib/entries';
+interface Props { row: RiverRow }
+const { entry, thread, depth } = Astro.props.row;
+const d = entry.data;
+const indented = depth > 0;
+// Pieces with no status show their thread's status (spec §19 default, as on entry pages).
+const status = d.status ?? thread?.data.status;
+---
+<li
+  class:list={['row', { indented }]}
+  style={`--depth: ${depth}`}
+  data-relation={d.relation}
+  data-kind={d.kind}
+  data-where={d.where ?? ''}
+  data-year={d.year}
+  data-people={JSON.stringify(d.people)}
+  data-slug={entry.id}
+  data-thread={indented ? thread?.id : undefined}
+>
+  <a href={`/${entry.id}`}>{d.title}</a>
+  <span class="meta">
+    {whenText(entry, true)} · {label(d.kind)}
+    {d.where && <span class:list={{ 'same-where': d.where === thread?.data.where }}> · {label(d.where)}</span>}
+    {d.relation === 'loved' && <span> · loved</span>}
+    {status === 'ongoing' && <span> · ongoing</span>}
+    {thread && <span class="part-of"> · part of <a href={`/${thread.id}`}>{thread.data.title}</a></span>}
+  </span>
+</li>
+
+<style>
+  /* On narrow screens the meta line wraps beneath the title (spec §11). */
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
+  .row[hidden] { display: none; }
+  @media (max-width: 30rem) { .meta { flex-basis: 100%; } }
+  .indented { padding-left: calc(var(--depth) * 1.5rem); }
+  .indented .same-where, .indented .part-of { display: none; }
+</style>

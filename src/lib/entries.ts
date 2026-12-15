@@ -61,3 +61,28 @@ export function resolveLayout(all: Entry[], e: Entry) {
 // The media rule (plan §3): YouTube URL → video, anything else that passed the schema → image.
 export const mediaType = (item: string) =>
   /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(item) ? 'video' : 'image';
+
+export type RiverRow = { entry: Entry; thread?: Entry; depth: number };
+
+// Plan §6 / spec §11: published entries newest first, grouped by year. A piece goes
+// directly beneath its thread when both are in the same year group; otherwise it keeps
+// its own position (and the row shows "part of"). `thread` is the published parent, if any.
+export function river(all: Entry[]) {
+  const pub = published(all);
+  const bySlug = new Map(pub.map((e) => [e.id, e]));
+  const threadOf = (e: Entry) => bySlug.get(e.data.part_of?.id ?? '');
+  const tucked = (e: Entry) => threadOf(e)?.data.year === e.data.year;
+
+  const years: { year: number; rows: RiverRow[] }[] = [];
+  const place = (rows: RiverRow[], e: Entry, depth: number) => {
+    rows.push({ entry: e, thread: threadOf(e), depth });
+    for (const p of piecesOf(all, e.id)) if (tucked(p)) place(rows, p, depth + 1);
+  };
+  for (const e of [...pub].sort(byWhen)) {
+    if (tucked(e)) continue;
+    let group = years.at(-1);
+    if (group?.year !== e.data.year) years.push((group = { year: e.data.year, rows: [] }));
+    place(group.rows, e, 0);
+  }
+  return years;
+}
