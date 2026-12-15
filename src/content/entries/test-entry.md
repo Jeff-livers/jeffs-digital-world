@@ -5,7 +5,7 @@ kind: website
 relation: made
 added: 2026-12-14
 one_line: This shit rocks
-visibility: draft
+visibility: published
 picture: /media/Salida Summer.png
 layout: auto
 ---
