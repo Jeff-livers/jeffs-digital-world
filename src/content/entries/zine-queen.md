@@ -9,6 +9,15 @@ visibility: published
 where: salida
 materials: Paper cutout
 picture: /media/Zine Queen Edited.jpg
+media:
+  - /media/zine-queen-1.webp
+  - /media/zine-queen-2.webp
+  - /media/zine-queen-3.webp
+  - /media/zine-queen-4.webp
+  - /media/zine-queen-5.webp
+  - /media/zine-queen-6.webp
+  - /media/zine-queen-7.webp
+  - /media/zine-queen-8.webp
 layout: auto
 ---
 I had heard about "zines", and was thinking about making one for myself for quite a while. I was really stuck for how to start and what to make. I decided to start small, keep it simple, and do a basic 8 panel zine on one 8.5" x 11" sheet of paper. I had recently discovered Henri Matisse's "Jazz" collection of cutout art. I was struck by the playfulness and simplicity, as well as the pronounced bold colors. I decided to try myself
