@@ -32,7 +32,7 @@ A milestone isn't done unless `npm run build` passes.
 - Verify Astro and Pages CMS details against their current docs when unsure (plan §12 lists what to check).
 
 **Don't**
-- Add visual design on `redesign`. It stays plain: system font, black, white and grey, no animations, hover effects, gradients, eyebrows or decorative styling. **On the `design` branch, design work is welcome** (Jeff started the design pass on 2026-12-15). Design must never require changing content files, field names, vocab or URLs (spec §3.3), and navigation stays the same on every page (spec §9.5).
+- Change the site's look on `redesign` without Jeff's OK. On 2026-12-15 Jeff approved the first design pass and merged it into `redesign`: the old site's look (hand-cut title scan, Roboto Mono, warm off-white, rounded grey cards, navy hover), grey pills for meta, aligned river rows. Its shared styles live in `src/layouts/Base.astro`. **Try new design ideas on the `design` branch** first; Jeff decides what comes over. Jeff tried tilted, hand-placed cards and rejected them: keep things straight and tidy, and let the handmade feel come from his scans, photos and words. Design must never require changing content files, field names, vocab or URLs (spec §3.3), and navigation stays the same on every page (spec §9.5).
 - Add features not in the spec: no search, comments, accounts, analytics, person pages, About page (post-MVP) or database.
 - Rename or restructure content files, or change field names, vocab values or URL patterns, without Jeff's OK.
 - Edit `docs/SPEC.md` or `docs/PLAN.md` unless Jeff asks.
