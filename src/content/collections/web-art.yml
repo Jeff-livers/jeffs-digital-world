@@ -1,0 +1,5 @@
+title: Web art
+intro: One-page art pieces made for the browser.
+mode: rule
+rule:
+  kind: [web-art]

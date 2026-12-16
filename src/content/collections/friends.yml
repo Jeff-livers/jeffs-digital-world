@@ -1,0 +1,7 @@
+title: Friends' websites
+intro: Websites my friends made.
+mode: rule
+rule:
+  kind: [website]
+  relation: loved
+  has_people: true

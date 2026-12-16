@@ -1,0 +1,5 @@
+title: Videos
+intro: Videos I made or love.
+mode: rule
+rule:
+  kind: [video]

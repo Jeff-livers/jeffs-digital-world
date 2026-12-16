@@ -1,0 +1,10 @@
+# Old jeffsdigitalworld.com pages → new pages (spec §13.2, plan §10 Milestone 9). Permanent (301).
+/videos             /c/videos/   301
+/videos/            /c/videos/   301
+/videos/index.html  /c/videos/   301
+/art                /c/web-art/  301
+/art/               /c/web-art/  301
+/art/index.html     /c/web-art/  301
+/friends            /c/friends/  301
+/friends/           /c/friends/  301
+/friends/index.html /c/friends/  301
