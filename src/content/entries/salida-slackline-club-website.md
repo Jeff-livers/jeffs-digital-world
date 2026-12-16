@@ -15,5 +15,6 @@ topics:
 action:
   text: Visit the site
   link: https://salidaslacklineclub.com/
+picture: /media/salida-slackline-club-website-screenshot.jpg
 layout: auto
 ---

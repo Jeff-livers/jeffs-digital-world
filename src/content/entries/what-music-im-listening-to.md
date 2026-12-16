@@ -11,6 +11,7 @@ media: []
 action:
   text: Visit the site
   link: https://what-im-listening-to.pages.dev/
+picture: /media/what-music-im-listening-to-screenshot.jpg
 layout: auto
 visibility: published
 added: 2026-12-06

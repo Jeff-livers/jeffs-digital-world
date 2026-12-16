@@ -14,5 +14,6 @@ topics:
 action:
   text: Visit the site
   link: https://free-plants.pages.dev/
+picture: /media/free-plants-marketplace-screenshot.jpg
 layout: auto
 ---
