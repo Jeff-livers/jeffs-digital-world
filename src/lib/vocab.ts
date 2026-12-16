@@ -9,7 +9,7 @@ export const SEASONS = ['spring','summer','fall','winter'] as const;
 export const LAYOUTS = ['auto','wall-label','thing-itself','thread','custom'] as const;
 export const VISIBILITIES = ['draft','published'] as const;
 export const COLLECTION_MODES = ['rule','picks'] as const;
-export const RESERVED_SLUGS = ['everything','collections','c','media','404','about','_astro'];
+export const RESERVED_SLUGS = ['everything','collections','c','media','404','about','_astro','videos','art','friends']; // last three: old-site redirects (Jeff, 2026-12-15)
 
 export const LABELS: Record<string,string> = {
   'web-art':'web art', 'physical-build':'physical build',
