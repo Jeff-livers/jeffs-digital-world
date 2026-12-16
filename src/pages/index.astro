@@ -23,23 +23,31 @@ const upToEntries = upTo ? resolveCollection(all, upTo) : [];
 const recent = lately(all);
 ---
 <Base title="Jeff's Digital World">
-  <h1>Jeff's Digital World</h1>
+  <header>
+    <h1><img class="title-image" src="/jeffs-digital-world-title.png" alt="Jeff's Digital World" /></h1>
+    <p class="subtitle">take a look at all my fun projects</p>
+  </header>
 
   {favorites.length > 0 && (
     <section>
       <h2>Favorites</h2>
-      <ul>{favorites.map((entry) => <EntryCard entry={entry} />)}</ul>
+      <ul class="cards">{favorites.map((entry) => <EntryCard entry={entry} />)}</ul>
     </section>
   )}
 
   {rooms.length > 0 && (
     <section>
       <h2>Rooms</h2>
-      <ul>
+      <ul class="cards">
         {rooms.map((c) => (
           <li>
-            <a href={`/c/${c.id}`}>{c.data.title}</a>
-            <p>{c.data.intro}</p>
+            <a class="card" href={`/c/${c.id}`}>
+              <span class="card-info">
+                <span class="card-title">{c.data.title}</span>
+                <span class="card-line">{c.data.intro}</span>
+              </span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
           </li>
         ))}
       </ul>
@@ -49,20 +57,27 @@ const recent = lately(all);
   {upTo && upToEntries.length > 0 && (
     <section>
       <h2><a href="/c/up-to">{upTo.data.title}</a></h2>
-      <ul>{upToEntries.map((entry) => <EntryCard entry={entry} />)}</ul>
+      <ul class="cards">{upToEntries.map((entry) => <EntryCard entry={entry} />)}</ul>
     </section>
   )}
 
   {recent.length > 0 && (
     <section>
       <h2>Lately</h2>
-      <ul>{recent.map((entry) => <EntryCard entry={entry} />)}</ul>
+      <ul class="cards">{recent.map((entry) => <EntryCard entry={entry} />)}</ul>
     </section>
   )}
 
-  <p><a href="/everything">See everything →</a></p>
+  <p class="everything"><a class="card" href="/everything"><span class="card-title">See everything</span><span class="card-arrow" aria-hidden="true">→</span></a></p>
 </Base>
 
 <style>
-  ul { list-style: none; padding: 0; }
+  header { text-align: center; margin-bottom: 48px; }
+  h1 { margin: 0 0 16px; }
+  .title-image { width: 100%; max-width: clamp(280px, 55vw, 600px); margin: 0 auto; }
+  .subtitle { color: var(--quiet); margin: 0; }
+  section { margin-bottom: 48px; }
+  h2 { font-size: 0.85rem; font-weight: 400; text-transform: lowercase; color: var(--quiet); margin: 0 0 12px; }
+  h2 a { color: inherit; }
+  .everything { margin: 0; }
 </style>

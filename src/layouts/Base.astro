@@ -1,5 +1,6 @@
 ---
-// Page shell: the same nav on every page (spec §13.1, "tiny" pattern).
+// Page shell: the same nav on every page (spec §13.1).
+// Look carried over from the old jeffsdigitalworld.com: Roboto Mono, warm off-white, grey cards, navy hover.
 interface Props { title: string }
 const { title } = Astro.props;
 ---
@@ -8,6 +9,10 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body>
@@ -19,8 +24,52 @@ const { title } = Astro.props;
 </html>
 
 <style is:global>
-  body { font-family: system-ui, sans-serif; color: #000; background: #fff; max-width: 40rem; margin: 0 auto; padding: 1rem; line-height: 1.5; }
-  a { color: #000; }
+  :root {
+    --paper: #FFFEFC;
+    --ink: #000;
+    --card: #F3F3F4;
+    --navy: #001F69;
+    --quiet: #555;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Roboto Mono', monospace;
+    color: var(--ink);
+    background: var(--paper);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    line-height: 1.6;
+  }
+  nav { font-size: 0.85rem; margin-bottom: 32px; color: var(--quiet); }
+  a { color: var(--ink); }
   img, iframe { display: block; max-width: 100%; }
-  .meta { color: #666; }
+  .meta { color: var(--quiet); }
+
+  /* Cards: the old site's rounded grey links, whole card clickable. */
+  .cards { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--card);
+    border-radius: 24px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 28px;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+  .card:hover .meta { color: inherit; }
+  .card-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .card-title { font-weight: 700; }
+  .card-line { font-size: 0.8rem; opacity: 0.65; }
+  .card-arrow { font-size: 1.2rem; flex-shrink: 0; }
+  .card img { border-radius: 12px; margin-bottom: 8px; }
+
+  @media (max-width: 480px) {
+    body { padding: 24px 16px 48px; }
+    .card { padding: 16px 20px; }
+  }
 </style>

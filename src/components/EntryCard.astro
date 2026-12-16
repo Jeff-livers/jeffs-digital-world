@@ -1,5 +1,6 @@
 ---
-// An entry as a card on a collection page (spec §12.2): picture if set, title, When · kind, one line.
+// An entry as a card (spec §12.2): picture if set, title, When · kind, one line.
+// The whole card is the link, styled like the old site's project links (see Base.astro).
 import { label } from '../lib/vocab';
 import { whenText } from '../lib/when';
 import type { Entry } from '../lib/entries';
@@ -8,8 +9,13 @@ const { entry } = Astro.props;
 const d = entry.data;
 ---
 <li>
-  {d.picture && <img src={d.picture} alt={d.title} />}
-  <a href={`/${entry.id}`}>{d.title}</a>
-  <p class="meta">{whenText(entry)} · {label(d.kind)}</p>
-  {d.one_line && <p>{d.one_line}</p>}
+  <a class="card" href={`/${entry.id}`}>
+    <span class="card-info">
+      {d.picture && <img src={d.picture} alt="" />}
+      <span class="card-title">{d.title}</span>
+      {d.one_line && <span class="card-line">{d.one_line}</span>}
+      <span class="card-line">{whenText(entry)} · {label(d.kind)}</span>
+    </span>
+    <span class="card-arrow" aria-hidden="true">→</span>
+  </a>
 </li>

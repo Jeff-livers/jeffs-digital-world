@@ -16,12 +16,9 @@ const entries = resolveCollection(await getAllEntries(), collection);
 <Base title={collection.data.title}>
   <h1>{collection.data.title}</h1>
   <p>{collection.data.intro}</p>
-  <ul>
+  <ul class="cards">
     {entries.map((entry) => <EntryCard entry={entry} />)}
   </ul>
   <p><a href="/">← home</a></p>
 </Base>
 
-<style>
-  ul { list-style: none; padding: 0; }
-</style>
