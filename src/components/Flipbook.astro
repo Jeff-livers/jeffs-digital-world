@@ -1,0 +1,217 @@
+---
+// Page-flipping viewer for a zine's scans (design branch experiment).
+// Without JS it is just the pages, one under another. With JS: the cover alone,
+// then two-page spreads (one page at a time on narrow screens), prev/next buttons,
+// arrow keys, swipe, and a click on a page to turn it.
+interface Props { pages: string[]; title: string }
+const { pages, title } = Astro.props;
+---
+<section class="flipbook" aria-label={`${title}: pages`}>
+  <ol class="flip-list">
+    {pages.map((src, i) => <li><img src={src} alt={`${title}, page ${i + 1} of ${pages.length}`} /></li>)}
+  </ol>
+</section>
+
+<script>
+  // One "sheet" = two pages back to back (page 1 on the front, page 2 on the back, ...).
+  // Sheets turn around the spine; `turned` is how many are flipped to the left.
+  const books = [...document.querySelectorAll<HTMLElement>('.flipbook')];
+  const narrow = window.matchMedia('(max-width: 640px)');
+
+  for (const root of books) {
+    const imgs = [...root.querySelectorAll<HTMLImageElement>('.flip-list img')];
+    const n = imgs.length;
+    if (n < 2) continue;
+
+    const stage = document.createElement('div');
+    stage.className = 'flip-stage';
+    const book = document.createElement('div');
+    book.className = 'flip-book';
+    stage.append(book);
+
+    const sheets: HTMLElement[] = [];
+    for (let i = 0; i < n; i += 2) {
+      const sheet = document.createElement('div');
+      sheet.className = 'flip-sheet';
+      for (const [side, img] of [['front', imgs[i]], ['back', imgs[i + 1]]] as const) {
+        const face = document.createElement('div');
+        face.className = `flip-face flip-${side}`;
+        if (img) face.append(img);
+        else face.classList.add('flip-blank');
+        sheet.append(face);
+      }
+      book.append(sheet);
+      sheets.push(sheet);
+    }
+
+    const nav = document.createElement('div');
+    nav.className = 'flip-nav';
+    nav.innerHTML = `
+      <button type="button" class="button" data-dir="-1"><span aria-hidden="true">←</span> prev</button>
+      <p class="flip-status" aria-live="polite"></p>
+      <button type="button" class="button" data-dir="1">next <span aria-hidden="true">→</span></button>`;
+    const [prev, next] = nav.querySelectorAll('button');
+    const status = nav.querySelector('.flip-status')!;
+
+    root.querySelector('.flip-list')!.remove();
+    root.append(stage, nav);
+    root.classList.add('is-ready');
+
+    // The page ratio comes from the scans themselves.
+    const setRatio = () => imgs[0].naturalWidth && root.style.setProperty('--r', String(imgs[0].naturalWidth / imgs[0].naturalHeight));
+    imgs[0].complete ? setRatio() : imgs[0].addEventListener('load', setRatio);
+
+    const maxTurned = Math.floor(n / 2);
+    let turned = 0;            // sheets flipped to the left
+    let side: 'left' | 'right' = 'right'; // narrow screens: which half of the spread is shown
+
+    // Pages showing now, 1-based. Left = back of the last turned sheet, right = front of the next one.
+    const visible = () => {
+      const left = turned > 0 ? 2 * turned : 0;
+      const right = turned < sheets.length && 2 * turned + 1 <= n ? 2 * turned + 1 : 0;
+      if (narrow.matches) return [side === 'left' ? left : right].filter(Boolean);
+      return [left, right].filter(Boolean);
+    };
+
+    const render = () => {
+      if (narrow.matches) {
+        book.style.setProperty('--shift', side === 'left' ? '0%' : '-50%');
+      } else {
+        // Closed book: center the cover. Back cover alone: center it too.
+        const shift = turned === 0 ? '-25%' : turned === maxTurned && n % 2 === 0 ? '25%' : '0%';
+        book.style.setProperty('--shift', shift);
+      }
+      sheets.forEach((s, i) => {
+        const isTurned = i < turned;
+        s.classList.toggle('is-turned', isTurned);
+        s.style.zIndex = String(isTurned ? i + 1 : sheets.length - i);
+      });
+      const v = visible();
+      status.textContent = v.length === 2 ? `pages ${v[0]}–${v[1]} of ${n}` : `page ${v[0]} of ${n}`;
+      prev.disabled = v[0] === 1;
+      next.disabled = v[v.length - 1] === n;
+    };
+
+    // Keep the turning sheet above the others while it moves, then settle.
+    let timer = 0;
+    const go = (dir: number) => {
+      if (dir > 0 ? next.disabled : prev.disabled) return;
+      let moving = -1;
+      const flip = narrow.matches ? (dir > 0 ? side === 'right' : side === 'left') : true;
+      if (flip && dir > 0) { moving = turned; turned++; }
+      else if (flip) { turned--; moving = turned; }
+      if (narrow.matches) side = side === 'right' ? 'left' : 'right';
+      render();
+      if (moving >= 0) {
+        sheets[moving].style.zIndex = String(sheets.length + 1);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(render, 600);
+      }
+    };
+
+    nav.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button[data-dir]');
+      if (b) go(Number(b.dataset.dir));
+    });
+    // A click on the left half turns back, on the right half turns forward.
+    let swiped = false;
+    stage.addEventListener('click', (e) => {
+      if (swiped) return;
+      const r = stage.getBoundingClientRect();
+      go(e.clientX < r.left + r.width / 2 ? -1 : 1);
+    });
+    // Swipe on touch screens.
+    let startX: number | null = null;
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; swiped = false; });
+    stage.addEventListener('pointerup', (e) => {
+      if (startX !== null && Math.abs(e.clientX - startX) > 40) {
+        swiped = true;
+        go(e.clientX < startX ? 1 : -1);
+      }
+      startX = null;
+    });
+    // Arrow keys: when focus is in this book, or anywhere if it's the only book on the page.
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target as HTMLElement;
+      if (t.closest('input, textarea, select, [contenteditable]')) return;
+      if (!root.contains(t) && books.length > 1) return;
+      e.preventDefault();
+      go(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    narrow.addEventListener('change', () => {
+      side = 2 * turned + 1 <= n ? 'right' : 'left';
+      render();
+    });
+
+    render();
+  }
+</script>
+
+<style is:global>
+  /* Global, because the script builds most of this markup; every rule starts with .flipbook. */
+  .flipbook { margin: 0 0 16px; }
+  /* No JS: the pages, one under another, like any other media. */
+  .flipbook .flip-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  /* --r is one page's width / height, set from the scans (0.64 until they load). */
+  .flipbook { --r: 0.64; }
+  .flipbook .flip-stage {
+    /* Two pages wide, capped so the spread fits the screen height. */
+    width: min(100%, 70vh * 2 * var(--r));
+    margin: 0 auto;
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .flipbook .flip-book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: calc(2 * var(--r));
+    perspective: 2400px;
+    transform: translateX(var(--shift, -25%));
+    transition: transform 0.6s ease;
+  }
+  .flipbook .flip-sheet {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 50%; height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+  .flipbook .flip-sheet.is-turned { transform: rotateY(-180deg); }
+  .flipbook .flip-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card);
+    border: 1px solid #E4E4E4;
+    overflow: hidden;
+  }
+  .flipbook .flip-front { border-radius: 0 12px 12px 0; }
+  .flipbook .flip-back { transform: rotateY(180deg); border-radius: 12px 0 0 12px; }
+  .flipbook .flip-blank { visibility: hidden; }
+  .flipbook .flip-face img { width: 100%; height: 100%; object-fit: cover; border: 0 !important; border-radius: 0 !important; }
+
+  .flipbook .flip-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
+  .flipbook .flip-nav .button { border: 0; font: inherit; cursor: pointer; }
+  .flipbook .flip-nav .button:disabled { opacity: 0.4; cursor: default; }
+  .flipbook .flip-nav .button:disabled:hover { background: var(--card); color: var(--ink); transform: none; }
+  .flipbook .flip-nav .button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .flipbook .flip-status { margin: 0; font-size: 0.85rem; color: var(--quiet); min-width: 9rem; text-align: center; }
+
+  /* Narrow screens: one page at a time. The stage shows half of the book. */
+  @media (max-width: 640px) {
+    .flipbook .flip-stage { width: min(100%, 70vh * var(--r)); }
+    .flipbook .flip-book { width: 200%; }
+    .flipbook .flip-nav { gap: 8px; }
+    .flipbook .flip-status { min-width: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flipbook .flip-book, .flipbook .flip-sheet { transition: none; }
+  }
+</style>
