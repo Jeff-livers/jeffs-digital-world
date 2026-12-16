@@ -6,14 +6,15 @@ import Chips from '../Chips.astro';
 import Details from '../Details.astro';
 import { label } from '../../lib/vocab';
 import { whenText } from '../../lib/when';
-import type { Entry } from '../../lib/entries';
+import { isFlipbook, type Entry } from '../../lib/entries';
 interface Props { entry: Entry; Content: any; hasStory: boolean; status?: string }
 const { entry, Content, hasStory, status } = Astro.props;
 const d = entry.data;
-const items = [d.picture, ...d.media].filter((x): x is string => !!x);
+const flip = isFlipbook(entry);
+const items = flip ? d.media : [d.picture, ...d.media].filter((x): x is string => !!x);
 const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)];
 ---
-<Media items={items} title={d.title} />
+<Media items={items} title={d.title} flip={flip} />
 <h1>{d.title}</h1>
 <Chips items={meta} />
 {d.one_line && <p class="lead">{d.one_line}</p>}

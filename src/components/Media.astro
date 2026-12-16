@@ -1,10 +1,14 @@
 ---
 // An entry's picture and/or media items: YouTube links embed, images show.
+// With `flip`, the images become one page-flipping viewer (videos still embed below it).
 import YouTube from './YouTube.astro';
+import Flipbook from './Flipbook.astro';
 import { mediaType } from '../lib/entries';
-interface Props { items: string[]; title: string }
-const { items, title } = Astro.props;
+interface Props { items: string[]; title: string; flip?: boolean }
+const { items, title, flip = false } = Astro.props;
+const images = items.filter((item) => mediaType(item) === 'image');
 ---
+{flip && <Flipbook pages={images} title={title} />}
 {items.map((item) => mediaType(item) === 'video'
   ? <YouTube url={item} title={title} />
-  : <p><img src={item} alt={title} /></p>)}
+  : !flip && <p><img src={item} alt={title} /></p>)}

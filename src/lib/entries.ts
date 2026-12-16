@@ -94,6 +94,11 @@ export function resolveLayout(all: Entry[], e: Entry) {
 export const mediaType = (item: string) =>
   /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(item) ? 'video' : 'image';
 
+// A zine with 2+ images in Media gets the page-flipping viewer (design experiment).
+// Its scans are the pages, so its picture isn't shown on top of them.
+export const isFlipbook = (e: Entry) =>
+  e.data.kind === 'zine' && e.data.media.filter((m) => mediaType(m) === 'image').length >= 2;
+
 export type RiverRow = { entry: Entry; thread?: Entry; depth: number };
 
 // Plan §6 / spec §11: published entries newest first, grouped by year. A piece goes
