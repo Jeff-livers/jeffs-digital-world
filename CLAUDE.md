@@ -11,7 +11,7 @@ If they disagree, the spec wins on structure and the plan wins on tooling. If so
 
 - **One milestone per session** (plan §10). At the start, say which milestone you're on and restate its "Done when" line. Don't start the next milestone in the same session.
 - **"Jeff does first" steps** (exports, sign-ins, old URL lists, choosing favorites) need Jeff. If one isn't done, **stop and ask**. Never skip it, fake it, or make up data.
-- Work only on the **`redesign` branch**. Commit in small, clearly described steps. **Never merge to `main`**; Jeff does that.
+- Structure and content work happens on the **`redesign` branch**; design work happens on the **`design` branch** (made from `redesign`). Commit in small, clearly described steps. **Never merge to `main`**; Jeff does that. Pages CMS saves to `redesign`, so bring `redesign` into `design` now and then (merge `redesign` → `design`, never the other way without Jeff's OK).
 - When a milestone looks done, run the reviewer subagent (`.claude/agents/reviewer.md`) and fix what it reports before telling Jeff it's done.
 
 ## Commands
@@ -32,7 +32,7 @@ A milestone isn't done unless `npm run build` passes.
 - Verify Astro and Pages CMS details against their current docs when unsure (plan §12 lists what to check).
 
 **Don't**
-- Add visual design. Plain only: system font, black, white and grey. No animations, hover effects, gradients, eyebrows or decorative styling. Design is a separate, later pass.
+- Add visual design on `redesign`. It stays plain: system font, black, white and grey, no animations, hover effects, gradients, eyebrows or decorative styling. **On the `design` branch, design work is welcome** (Jeff started the design pass on 2026-12-15). Design must never require changing content files, field names, vocab or URLs (spec §3.3), and navigation stays the same on every page (spec §9.5).
 - Add features not in the spec: no search, comments, accounts, analytics, person pages, About page (post-MVP) or database.
 - Rename or restructure content files, or change field names, vocab values or URL patterns, without Jeff's OK.
 - Edit `docs/SPEC.md` or `docs/PLAN.md` unless Jeff asks.
