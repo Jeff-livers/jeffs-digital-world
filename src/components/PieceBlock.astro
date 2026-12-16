@@ -2,6 +2,7 @@
 // A compact piece shown inline on its thread's page (spec §7.2).
 import Media from './Media.astro';
 import ActionButton from './ActionButton.astro';
+import Chips from './Chips.astro';
 import { label } from '../lib/vocab';
 import { whenText } from '../lib/when';
 import type { Entry } from '../lib/entries';
@@ -10,9 +11,9 @@ const { piece } = Astro.props;
 const d = piece.data;
 const items = [d.picture, ...d.media].filter((x): x is string => !!x);
 ---
-<section>
-  <h2><a href={`/${piece.id}`}>{d.title}</a></h2>
-  <p class="meta">{[whenText(piece), label(d.kind)].join(' · ')}</p>
+<section class="piece">
+  <h3><a href={`/${piece.id}`}>{d.title} →</a></h3>
+  <Chips items={[whenText(piece), label(d.kind)]} />
   {d.one_line && <p>{d.one_line}</p>}
   <Media items={items} title={d.title} />
   <ActionButton action={d.action} />

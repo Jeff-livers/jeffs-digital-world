@@ -3,20 +3,23 @@
 import Media from '../Media.astro';
 import PieceBlock from '../PieceBlock.astro';
 import ActionButton from '../ActionButton.astro';
+import Chips from '../Chips.astro';
+import Details from '../Details.astro';
 import { label } from '../../lib/vocab';
 import { whenText } from '../../lib/when';
 import type { Entry } from '../../lib/entries';
 interface Props { entry: Entry; Content: any; hasStory: boolean; status?: string; pieces: Entry[] }
 const { entry, Content, hasStory, status, pieces } = Astro.props;
 const d = entry.data;
-const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)].filter(Boolean);
+const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)];
 ---
 {d.picture && <Media items={[d.picture]} title={d.title} />}
 <h1>{d.title}</h1>
-<p class="meta">{meta.join(' · ')}</p>
-{d.one_line && <p>{d.one_line}</p>}
-{hasStory && <Content />}
-{d.people.length > 0 && <p>with {new Intl.ListFormat('en').format(d.people)}</p>}
+<Chips items={meta} />
+{d.one_line && <p class="lead">{d.one_line}</p>}
+<Details entry={entry} />
+{hasStory && <div class="story"><Content /></div>}
 <Media items={d.media} title={d.title} />
 <ActionButton action={d.action} />
+{pieces.length > 0 && <h2 class="pieces-heading">pieces</h2>}
 {pieces.map((piece) => <PieceBlock piece={piece} />)}

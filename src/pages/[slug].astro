@@ -34,18 +34,20 @@ const Custom = layout === 'custom' ? customs[`../custom/${entry.id}.astro`]?.def
 const props = { entry, Content, hasStory, status, pieces };
 ---
 <Base title={d.title}>
-  <p><a href="/" id="back">← home</a></p>
+  <p class="back"><a href="/" id="back">← home</a></p>
 
   {Custom ? <Custom {...props} />
     : layout === 'thing-itself' ? <ThingItself {...props} />
     : layout === 'thread' ? <Thread {...props} />
     : <WallLabel {...props} />}
 
-  {parent && <p><a href={`/${parent.id}`}>part of {parent.data.title} →</a></p>}
-  {appearsIn.length > 0 && (
-    <p>appears in: {appearsIn.map((c, i) => <>{i > 0 && ' · '}<a href={`/c/${c.id}`}>{c.data.title}</a></>)}</p>
-  )}
-  <p><a href="/everything">see everything →</a></p>
+  <footer class="entry-footer">
+    {parent && <p><span class="label">part of</span> <a class="chip-link" href={`/${parent.id}`}>{parent.data.title} →</a></p>}
+    {appearsIn.length > 0 && (
+      <p><span class="label">appears in</span> {appearsIn.map((c) => <a class="chip-link" href={`/c/${c.id}`}>{c.data.title}</a>)}</p>
+    )}
+    <p><a href="/everything">see everything →</a></p>
+  </footer>
 
   <script is:inline>
     // Back link: to the referring page if it's on this site, else Home (spec §12.1).

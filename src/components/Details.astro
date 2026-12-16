@@ -1,0 +1,14 @@
+---
+// Materials and people as a small labeled list, like the fine print on a museum label.
+// Disappears when both are empty.
+import type { Entry } from '../lib/entries';
+interface Props { entry: Entry }
+const d = Astro.props.entry.data;
+const people = d.people.length > 0 ? new Intl.ListFormat('en').format(d.people) : '';
+---
+{(d.materials || people) && (
+  <dl class="details">
+    {d.materials && <><dt>materials</dt><dd>{d.materials}</dd></>}
+    {people && <><dt>with</dt><dd>{people}</dd></>}
+  </dl>
+)}

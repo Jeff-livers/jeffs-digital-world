@@ -1,0 +1,6 @@
+---
+// An entry's meta line (When · kind · where · status) as small grey pills.
+interface Props { items: (string | false | undefined)[] }
+const items = Astro.props.items.filter((x): x is string => !!x);
+---
+{items.length > 0 && <ul class="chips">{items.map((x) => <li>{x}</li>)}</ul>}

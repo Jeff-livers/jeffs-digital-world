@@ -33,10 +33,21 @@ const status = d.status ?? thread?.data.status;
 </li>
 
 <style>
-  /* On narrow screens the meta line wraps beneath the title (spec §11). */
-  .row { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; }
+  /* Two left-aligned columns: title, then the meta line. On narrow screens the meta wraps beneath (spec §11). */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    padding: 10px 0;
+    border-bottom: 1px solid #ECECEC;
+  }
   .row[hidden] { display: none; }
-  @media (max-width: 30rem) { .meta { flex-basis: 100%; } }
-  .indented { padding-left: calc(var(--depth) * 1.5rem); }
+  .row > a { font-weight: 700; text-decoration: none; padding-left: calc(var(--depth) * 1.5rem); }
+  .row > a:hover { text-decoration: underline; }
+  .meta { font-size: 0.85rem; }
+  .meta a { color: inherit; }
+  .indented > a { font-weight: 400; }
+  .indented > a::before { content: '↳ '; color: var(--quiet); }
   .indented .same-where, .indented .part-of { display: none; }
+  @media (max-width: 30rem) { .row { grid-template-columns: 1fr; } }
 </style>

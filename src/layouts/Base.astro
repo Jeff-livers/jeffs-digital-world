@@ -68,7 +68,44 @@ const { title } = Astro.props;
   .card-arrow { font-size: 1.2rem; flex-shrink: 0; }
   .card img { border-radius: 12px; margin-bottom: 8px; }
 
+  /* Entry pages: each part looks a little different, quietly. */
+  .back { font-size: 0.85rem; margin: 0 0 24px; }
+  .back a { color: var(--quiet); text-decoration: none; }
+  .back a:hover { color: var(--ink); }
+  h1 { font-size: 2.25rem; line-height: 1.2; margin: 16px 0 12px; }
+  .chips { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { background: var(--card); border-radius: 999px; padding: 2px 12px; font-size: 0.8rem; color: var(--quiet); }
+  .lead { font-size: 1.15rem; line-height: 1.5; margin: 0 0 24px; }
+  .details { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 24px; font-size: 0.85rem; }
+  .details dt { color: var(--quiet); }
+  .details dd { margin: 0; }
+  .story { margin: 32px 0; }
+  .thing { margin-bottom: 8px; }
+  .button {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--card); color: var(--ink); border-radius: 999px;
+    padding: 10px 20px; font-weight: 700; text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .button:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+  .action { margin: 24px 0; }
+  .pieces-heading { font-size: 0.85rem; font-weight: 400; color: var(--quiet); margin: 48px 0 16px; }
+  .piece { background: var(--card); border-radius: 24px; padding: 20px 28px; margin-bottom: 16px; }
+  .piece h3 { margin: 0 0 8px; }
+  .piece h3 a { text-decoration: none; }
+  .piece .chips { margin-bottom: 12px; }
+  .piece .chips li { background: var(--paper); }
+  .piece .button { background: var(--paper); }
+  .piece .button:hover { background: var(--navy); }
+  .entry-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ECECEC; font-size: 0.85rem; color: var(--quiet); }
+  .entry-footer p { margin: 8px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .entry-footer .label { min-width: 6.5rem; }
+  .chip-link { background: var(--card); border-radius: 999px; padding: 2px 12px; color: var(--ink); text-decoration: none; }
+  .chip-link:hover { background: var(--navy); color: #fff; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
   @media (max-width: 480px) {
+    h1 { font-size: 1.75rem; }
     body { padding: 24px 16px 48px; }
     .card { padding: 16px 20px; }
   }
