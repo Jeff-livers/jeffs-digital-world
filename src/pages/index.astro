@@ -8,6 +8,7 @@ import Img from '../components/Img.astro';
 import { Image } from 'astro:assets';
 import titleArc from '../assets/title-arc.png'; // the title scan's letters set along the Earth's edge (scripts/title-arc.py)
 import earth from '../assets/earth.png';
+import pokeAround from '../assets/poke-around.png'; // Jeff's handwriting, made light (scripts/ink.py)
 import { getAllEntries, getAllCollections, homeSpots, lately } from '../lib/entries';
 import { resolveCollection } from '../lib/collections';
 
@@ -40,6 +41,7 @@ const ICONS: Record<string, string> = {
         ))}
       </div>
     </div>
+    <p class="poke"><Image src={pokeAround} alt="Poke around!" widths={[300, 549]} sizes="300px" format="webp" quality={85} /></p>
   </section>
 
   <div class="ground">
@@ -61,30 +63,31 @@ const ICONS: Record<string, string> = {
   </div>
 </Base>
 
-<style is:global>
-  /* Placeholder stars until Jeff's hand-drawn ones arrive. */
-  body.space {
-    background-image:
-      radial-gradient(1.5px 1.5px at 20px 30px, var(--starlight) 50%, transparent 51%),
-      radial-gradient(1px 1px at 90px 110px, var(--starlight) 50%, transparent 51%),
-      radial-gradient(2px 2px at 150px 60px, #FFF3B0 50%, transparent 51%),
-      radial-gradient(1px 1px at 60px 170px, var(--starlight) 50%, transparent 51%);
-    background-size: 190px 190px, 230px 230px, 310px 310px, 170px 170px;
-  }
-</style>
-
 <style>
-  /* The stage: the curved title with the Earth under it. The Earth is as tall as the screen
-     (narrow screens: as wide as the screen), so the title sits just above the first screen's fold.
+  /* Space: starts at the very top of the page (behind the nav), Jeff's stars in light ink on dark,
+     and fades out at the bottom into the off-white page, where the same stars carry on faintly
+     (Base.astro). Both star layers are the same tile at the same size and spot, so they line up. */
+  .world {
+    position: relative;
+    margin: calc(-1 * var(--top)) calc(50% - 50vw) 0;
+    padding: calc(var(--top) + 16px) 16px 30vh;
+    min-height: 100svh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .world::before {
+    content: '';
+    position: absolute; inset: 0; z-index: -1;
+    background: var(--space) url('/stars-light.webp') top center / var(--stars) auto repeat-y;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 30vh), transparent);
+  }
+
+  /* The stage: the curved title with the Earth under it, nearly as wide as the screen.
      Numbers come from scripts/title-arc.py (run with 115 130): the title picture is 1562 wide, the Earth
-     (1258 × 1349) starts 145 in and 289 down, so the stage is 1562 × 1638. Redo them if the title or Earth changes.
-     On phones, space fills the screen and the stage sits in its middle. */
-  .world { margin: 0 calc(50% - 50vw); min-height: calc(100svh - 90px); display: flex; align-items: center; }
+     (1258 × 1349) starts 145 in and 289 down, so the stage is 1562 × 1638. Redo them if the title or Earth changes. */
   .stage {
     position: relative;
     aspect-ratio: 1562 / 1638;
-    width: min(100vw - 24px, 100svh * 1562 / 1349);
-    margin: 0 auto;
+    width: min(100%, 1500px);
   }
   h1 { margin: 0; }
   /* The title scan is dark ink; flip it to light so it reads on space. */
@@ -93,9 +96,12 @@ const ICONS: Record<string, string> = {
   .earth :global(img) { border: 0; border-radius: 0; }
   .earth-image { width: 100%; }
 
+  .poke { margin: 32px 0 0; }
+  .poke :global(img) { width: clamp(150px, 24vw, 300px); border: 0; border-radius: 0; }
+
   /* A spot: a little icon (later Jeff's drawing), centered on its x/y. Its name shows as a tooltip. */
   .spot {
-    --size: clamp(32px, 9cqw, 64px);
+    --size: clamp(44px, 14cqw, 120px);
     position: absolute;
     transform: translate(-50%, -50%);
     text-decoration: none;
@@ -116,17 +122,9 @@ const ICONS: Record<string, string> = {
   }
   .spot:focus-visible { outline: none; }
 
-  /* Back on paper: a full-width off-white ground below space. */
-  .ground {
-    background: var(--paper);
-    margin: 48px calc(50% - 50vw) -64px;
-    padding: 48px calc(50vw - 50%) 64px;
-  }
+  /* Back on paper (the faint stars come from Base.astro). */
   .ground section { margin-bottom: 48px; }
   h2 { font-size: 0.85rem; font-weight: 400; text-transform: lowercase; color: var(--quiet); margin: 0 0 12px; }
   h2 a { color: inherit; }
   .everything { margin: 0; }
-  @media (max-width: 480px) {
-    .ground { margin-bottom: -48px; padding-bottom: 48px; }
-  }
 </style>

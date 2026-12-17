@@ -35,19 +35,22 @@ const { title, space = false } = Astro.props;
     --quiet: #555;
     --space: #0E0A1F;
     --starlight: #E9E6F5;
+    --top: 86px; /* body's top padding + the nav's height and margin: where page content starts */
+    --stars: max(100vw, 900px); /* how wide the star sheet is drawn; phones see its middle, bigger */
   }
   * { box-sizing: border-box; }
   body {
     font-family: 'Roboto Mono', monospace;
     color: var(--ink);
-    background: var(--paper);
+    /* Jeff's hand-drawn stars, faint, on every page. One wide tile repeated down the page. */
+    background: var(--paper) url('/stars-faint.webp') top center / var(--stars) auto repeat-y;
     max-width: 800px;
     margin: 0 auto;
     padding: 32px 24px 64px;
     line-height: 1.6;
   }
-  nav { font-size: 0.85rem; margin-bottom: 32px; color: var(--quiet); }
-  body.space { background: var(--space); overflow-x: clip; }
+  nav { font-size: 0.85rem; line-height: 22px; margin-bottom: 32px; color: var(--quiet); }
+  body.space { overflow-x: clip; }
   body.space nav, body.space nav a { color: var(--starlight); }
   a { color: var(--ink); }
   img, iframe { display: block; max-width: 100%; }
@@ -117,6 +120,7 @@ const { title, space = false } = Astro.props;
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (max-width: 480px) {
+    :root { --top: 78px; }
     h1 { font-size: 1.75rem; }
     body { padding: 24px 16px 48px; }
     .card { padding: 16px 20px; }
