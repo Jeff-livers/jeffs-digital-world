@@ -59,8 +59,10 @@ const { pages, title } = Astro.props;
     root.classList.add('is-ready');
 
     // The page ratio comes from the scans themselves.
-    const setRatio = () => imgs[0].naturalWidth && root.style.setProperty('--r', String(imgs[0].naturalWidth / imgs[0].naturalHeight));
-    imgs[0].complete ? setRatio() : imgs[0].addEventListener('load', setRatio);
+    // Width and height are set on the image, so this works before (or without) it loading.
+    const w = imgs[0].naturalWidth || Number(imgs[0].getAttribute('width'));
+    const h = imgs[0].naturalHeight || Number(imgs[0].getAttribute('height'));
+    if (w && h) root.style.setProperty('--r', String(w / h));
 
     const maxTurned = Math.floor(n / 2);
     let turned = 0;            // sheets flipped to the left
@@ -103,6 +105,10 @@ const { pages, title } = Astro.props;
       else if (flip) { turned--; moving = turned; }
       if (narrow.matches) side = side === 'right' ? 'left' : 'right';
       render();
+      // A button that just got disabled loses keyboard focus; hand it to the other one.
+      const focused = document.activeElement;
+      if (focused === prev && prev.disabled) next.focus();
+      if (focused === next && next.disabled) prev.focus();
       if (moving >= 0) {
         sheets[moving].style.zIndex = String(sheets.length + 1);
         window.clearTimeout(timer);
@@ -131,13 +137,16 @@ const { pages, title } = Astro.props;
       }
       startX = null;
     });
-    // Arrow keys: when focus is in this book, or anywhere if it's the only book on the page.
+    // Arrow keys: when focus is in this book, or on nothing in particular if it's the only
+    // book on the page. Never while focus is on another link or button, or with Shift
+    // (text selection), so the page's own keyboard use keeps working.
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const t = e.target as HTMLElement;
       if (t.closest('input, textarea, select, [contenteditable]')) return;
-      if (!root.contains(t) && books.length > 1) return;
+      const onPage = t === document.body || t === document.documentElement;
+      if (!root.contains(t) && !(onPage && books.length === 1)) return;
       e.preventDefault();
       go(e.key === 'ArrowRight' ? 1 : -1);
     });
@@ -195,7 +204,7 @@ const { pages, title } = Astro.props;
   .flipbook .flip-front { border-radius: 0 12px 12px 0; }
   .flipbook .flip-back { transform: rotateY(180deg); border-radius: 12px 0 0 12px; }
   .flipbook .flip-blank { visibility: hidden; }
-  .flipbook .flip-face img { width: 100%; height: 100%; object-fit: cover; border: 0 !important; border-radius: 0 !important; }
+  .flipbook .flip-face img { width: 100%; height: 100%; object-fit: contain; border: 0 !important; border-radius: 0 !important; }
 
   .flipbook .flip-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
   .flipbook .flip-nav .button { border: 0; font: inherit; cursor: pointer; }
