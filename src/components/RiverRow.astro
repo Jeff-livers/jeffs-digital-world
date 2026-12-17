@@ -12,7 +12,7 @@ const indented = depth > 0;
 const status = d.status ?? thread?.data.status;
 ---
 <li
-  class:list={['row', { indented }]}
+  class:list={['row', { indented, loved: d.relation === 'loved' }]}
   style={`--depth: ${depth}`}
   data-relation={d.relation}
   data-kind={d.kind}
@@ -49,5 +49,9 @@ const status = d.status ?? thread?.data.status;
   .indented > a { font-weight: 400; }
   .indented > a::before { content: '↳ '; color: var(--quiet); }
   .indented .same-where, .indented .part-of { display: none; }
+  /* Loved rows (someone else's work) step back so Jeff's own work reads first. #767676 keeps 4.5:1 contrast. */
+  .loved > a, .loved .meta { color: #767676; }
+  .loved > a { font-weight: 400; }
+  .loved > a:hover { color: var(--ink); }
   @media (max-width: 30rem) { .row { grid-template-columns: 1fr; } }
 </style>
