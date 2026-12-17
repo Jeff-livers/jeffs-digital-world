@@ -1,6 +1,6 @@
 ---
-// Layout B: the thing itself (spec §12.1). The thing fills the page, then a slim label strip.
-// For writing, the text (the story) is the thing.
+// Layout B: the thing itself (spec §12.1). Title, meta and one line first (Jeff, 2026-12-17),
+// then the thing fills the page. For writing, the text (the story) is the thing.
 import Media from '../Media.astro';
 import ActionButton from '../ActionButton.astro';
 import Chips from '../Chips.astro';
@@ -14,19 +14,10 @@ const d = entry.data;
 const isText = d.kind === 'writing';
 const items = d.media.length > 0 ? d.media : [d.picture].filter((x): x is string => !!x);
 ---
-{isText ? hasStory && <div class="story thing"><Content /></div> : <div class="thing"><Media items={items} title={d.title} flip={isFlipbook(entry)} eager /></div>}
-<div class="strip">
-  <h1>{d.title}</h1>
-  <Chips items={[whenText(entry), label(d.kind)]} />
-</div>
+<h1>{d.title}</h1>
+<Chips items={[whenText(entry), label(d.kind)]} />
 {d.one_line && <p class="lead">{d.one_line}</p>}
+{isText ? hasStory && <div class="story thing"><Content /></div> : <div class="thing"><Media items={items} title={d.title} flip={isFlipbook(entry)} eager /></div>}
 <Details entry={entry} />
 {!isText && hasStory && <div class="story"><Content /></div>}
 <ActionButton action={d.action} />
-
-<style>
-  /* The thing fills the page; the label is a slim strip under it (spec §12.1, layout B). */
-  .strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
-  .strip h1 { font-size: 1.25rem; margin: 0; }
-  .strip :global(.chips) { margin: 0; }
-</style>

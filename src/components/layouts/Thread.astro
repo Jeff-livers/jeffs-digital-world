@@ -1,5 +1,6 @@
 ---
-// Layout C: thread (spec §12.1). Its own story and media, then each piece inline.
+// Layout C: thread (spec §12.1). Title, meta and one line first (Jeff, 2026-12-17), then its picture,
+// story and media, then each piece inline.
 import Media from '../Media.astro';
 import PieceBlock from '../PieceBlock.astro';
 import ActionButton from '../ActionButton.astro';
@@ -14,10 +15,10 @@ const d = entry.data;
 const flip = isFlipbook(entry);
 const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)];
 ---
-{d.picture && !flip && <Media items={[d.picture]} title={d.title} eager />}
 <h1>{d.title}</h1>
 <Chips items={meta} />
 {d.one_line && <p class="lead">{d.one_line}</p>}
+{d.picture && !flip && <Media items={[d.picture]} title={d.title} eager />}
 <Details entry={entry} />
 {hasStory && <div class="story"><Content /></div>}
 <Media items={d.media} title={d.title} flip={flip} />
