@@ -6,6 +6,7 @@ relation: made
 added: 2026-12-06
 one_line: Website opposing the proposed fare increase for the Denver A line
 visibility: published
+month: 11
 status: ongoing
 part_of: affordable-a-line
 where: denver
