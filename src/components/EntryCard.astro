@@ -2,16 +2,21 @@
 // An entry as a card (spec §12.2): picture if set, title, When · kind, one line.
 // The whole card is the link, styled like the old site's project links (see Base.astro).
 import Img from './Img.astro';
+import { mediaImage } from '../lib/images';
 import { label } from '../lib/vocab';
 import { whenText } from '../lib/when';
 import type { Entry } from '../lib/entries';
 interface Props { entry: Entry }
 const { entry } = Astro.props;
 const d = entry.data;
+// The thumbnail is a 96px square cut from the middle of the picture (object-fit: cover),
+// so a wide picture must be wide enough that its height fills the square, or it looks blurry.
+const pic = d.picture ? mediaImage(d.picture) : undefined;
+const slot = pic ? Math.ceil(96 * Math.max(1, pic.width / pic.height)) : 96;
 ---
 <li>
   <a class="card" href={`/${entry.id}`}>
-    {d.picture && <Img class="card-thumb" src={d.picture} alt="" sizes="96px" widths={[96, 192, 288]} />}
+    {d.picture && <Img class="card-thumb" src={d.picture} alt="" sizes={`${slot}px`} widths={[slot, slot * 2, slot * 3]} />}
     <span class="card-info">
       <span class="card-title">{d.title}</span>
       {d.one_line && <span class="card-line">{d.one_line}</span>}
