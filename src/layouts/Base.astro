@@ -50,6 +50,7 @@ const { title, space = false } = Astro.props;
   nav { font-size: 0.85rem; line-height: 22px; margin-bottom: 32px; color: var(--quiet); }
   body.space { overflow-x: clip; }
   body.space nav, body.space nav a { color: var(--starlight); }
+  body.space nav { position: relative; z-index: 1; } /* stays in front of Home's space section, which reaches up behind it */
   a { color: var(--ink); }
   img, iframe { display: block; max-width: 100%; }
   img { height: auto; }

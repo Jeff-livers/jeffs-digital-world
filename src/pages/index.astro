@@ -69,7 +69,7 @@ const ICONS: Record<string, string> = {
   .world {
     position: relative;
     margin: calc(-1 * var(--top)) calc(50% - 50vw) 0;
-    padding: calc(var(--top) + 16px) 16px 48px;
+    padding: calc(var(--top) + 16px) 10px 48px;
     min-height: 100svh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
@@ -79,13 +79,14 @@ const ICONS: Record<string, string> = {
     background: var(--space) url('/stars-light.webp') top center / max(100vw, 900px) auto repeat-y;
   }
 
-  /* The stage: the curved title with the Earth under it, nearly as wide as the screen.
+  /* The stage: the curved title with the Earth under it. On phones it's the screen's width (10px each side);
+     on wider screens it's as big as fits one screen, with "poke around!" (about 130px with its margin) under it.
      Numbers come from scripts/title-arc.py (run with 115 130): the title picture is 1562 wide, the Earth
      (1258 × 1349) starts 145 in and 289 down, so the stage is 1562 × 1638. Redo them if the title or Earth changes. */
   .stage {
     position: relative;
     aspect-ratio: 1562 / 1638;
-    width: min(100%, 1500px);
+    width: min(100%, (100svh - var(--top) - 16px - 130px) * 1562 / 1638);
   }
   h1 { margin: 0; }
   /* The title scan is dark ink; flip it to light so it reads on space. */
