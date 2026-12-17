@@ -152,7 +152,7 @@ Every entry has the same fields. Required fields come first. Optional fields may
 | **Part of** | Reference to one other entry | The thread this entry belongs to (§7). At most one. Setting it is what makes the other entry a thread. |
 | **Materials** | Free text | What it's physically made of, museum-label style ("hand-cut paper + digital print", "linocut on paper"). Shown to visitors. Fill only when *how it was made* is part of what makes it interesting. Usually blank for videos, writing, websites and loved things. |
 | **Where** | Strict-ish list (§6.4) | Where Jeff was when it happened, or when he found it. For loved things it means "where I was" (e.g. the Mary Oliver poem → San Diego). |
-| **People** | List of names | Friends involved: made *with* them or made *by* them. One field covers both; context explains which. Ask the person before naming them publicly. |
+| **People** | List of names | Friends involved: made *with* them or made *by* them. One field covers both; context explains which. |
 | **Topics** | List of free-text words | What it's *about* (slackline, community, political, plants, professional, poem). Loose: any words, as many as useful. Mainly for Jeff, to find things and build collections. Lowercase. Tidy up every few months (merge duplicates). |
 | **The story** | Long text | Any length, or nothing. |
 | **Media** | List of links/files | What is shown **on the entry page**: screenshots, photos, scans, and YouTube links (which are embedded and play on the page). |
@@ -174,7 +174,7 @@ Every entry has the same fields. Required fields come first. Optional fields may
 |---|---|
 | **ID** | Unique and immutable, assigned at creation. Never shown to visitors; never changes, even if the title or address changes. All references (`Part of`, collection picks) use the ID. |
 | **Address (slug)** | Generated from the title once, at creation. Permanent. Collision-safe: if the slug is taken, a suffix is added (`/zine-queen-2`). |
-| **Date added** | When the entry was first saved. Used for tie-breaking order and "lately". |
+| **Date added** | When the entry was first saved. Used for tie-breaking order. |
 | **Date updated** | When the entry was last changed. |
 
 ---
@@ -270,7 +270,6 @@ Status can be set on a thread and on its pieces independently. Recommended pract
 - **People** is a loose field on entries (§5.2). It holds friends' names, whether Jeff made something *with* them or the thing was made *by* them.
 - **Friends' websites** are ordinary entries: kind `website`, relation `loved`, People = the friend, Action = "Visit their site". They are gathered in a collection called **Friends' websites**.
 - **No person pages.** Names in People display as plain text on entry pages; they do not link anywhere. (Person pages were considered and removed; see §18, #40.)
-- **Consent:** ask friends before naming them publicly.
 
 Why not a `friend` relation? *Made* and *loved* describe Jeff's relationship to a *thing*; *friend* describes a *person*. Mixing them breaks the field's meaning. The People field plus a collection highlights friends better than a third relation would.
 
@@ -305,7 +304,6 @@ Address   — /<collection-slug>  (see §13)
 ### 9.4 Starter collections
 | Collection | Mode | Rule / picks |
 |---|---|---|
-| What I'm up to | rule | status = ongoing |
 | Threads | rule | entries that have at least one piece |
 | Websites | rule | kind = website AND relation = made |
 | Paper | rule | kind in (zine, print, cutout) |
@@ -331,11 +329,9 @@ Home is a special hand-picked collection with its own layout. It is the front do
 Home contains, in some arrangement:
 - **Favorites:** a hand-picked set of entries.
 - **The rooms:** links to a chosen set of collections.
-- **What I'm up to:** the `status = ongoing` collection, which surfaces current work automatically.
-- **Lately:** the few most recently published entries, pulled automatically from the river.
 - **A clear link to Everything.**
 
-The visual concept for Home is open. (A spatial "world" with collections placed around a globe was explored and is a candidate direction, but is not part of this spec.)
+Its look is a design decision; the current one is Jeff's drawn Earth with the rooms placed on it as little icons.
 
 ---
 
@@ -422,7 +418,7 @@ Every entry page also shows:
 
 **No-picture fallback:** the picture block disappears and the title moves to the top. An entry with only the required fields (title, meta line, one line, "appears in") still renders as a clean, complete page.
 
-**Loved writing (poems, etc.)** uses Layout A, not B: Jeff's one line about why it matters, at most a short excerpt, and a link to the real work. Never host a full copyrighted work. The same applies to loved photos, paintings and albums.
+**Loved writing (poems, etc.)** uses Layout A, not B: Jeff's one line about why it matters, the work or an excerpt with credit to its author, and a link to the real work if there is one. Whether to post a full work is Jeff's call.
 
 ### 12.2 Collection page
 Title → intro → its entries (as cards or rows; design open). Back link to Home.
@@ -506,9 +502,7 @@ When   year required, the rest only if you know it
 Remaining ties: date added, newest first. Newest first, a year reads: August 6 → August → Summer → … → year-only entries last. Being vague costs nothing; adding precision later just moves the entry to a more exact spot.
 
 **Convention:** this follows the idea of the Library of Congress's Extended Date/Time Format (EDTF), used by libraries and archives for dates of varying precision (year, month, day, season). Strict EDTF conformance is not required. An "approximate" marker (displayed as "c. 2026") is a possible later addition, not part of v1.
-- **Old but current work** (started in 2020, still going) sits at 2020 in the river. That is correct. It is surfaced by:
-  1. Displaying it as "2020 · ongoing" wherever it appears.
-  2. The rule-based "What I'm up to" collection (status = ongoing), shown on Home.
+- **Old but current work** (started in 2020, still going) sits at 2020 in the river. That is correct. It is surfaced by displaying it as "2020 · ongoing" wherever it appears.
 - **Old but relevant finished work** is surfaced by curation (Home favorites, collections), never by changing its year.
 - **End years** may be added later as an optional field without breaking anything. Not part of v1.
 
@@ -556,11 +550,10 @@ Jeff wrote every item on an index card, filled in tags for a sample without refe
 9. **Relevance is curation's job.** The river stays honest, and "Everything" means everything, threads included.
 10. **Collections point; they never own.**
 11. **Adding a thing touches only the intake layer.** If it forces a structural change, something is glued together.
-12. **Loved things:** Jeff's words, a link to the real thing, at most a short excerpt.
-13. **Ask before naming friends.**
-14. **New word?** Ask: is it a new kind, or a story detail / topic? Usually it's a story detail.
-15. **Display is not identity.** To change how something is shown, change its Layout, not its Kind.
-16. **Draft is not a status.** Draft = not on the site yet. Half-baked = on the site, as an idea.
+12. **Loved things:** Jeff's words, credit to the author, and a link to the real thing when there is one.
+13. **New word?** Ask: is it a new kind, or a story detail / topic? Usually it's a story detail.
+14. **Display is not identity.** To change how something is shown, change its Layout, not its Kind.
+15. **Draft is not a status.** Draft = not on the site yet. Half-baked = on the site, as an idea.
 
 ---
 
@@ -594,7 +587,7 @@ Jeff wrote every item on an index card, filled in tags for a sample without refe
 | A video that lives on YouTube | Media = YouTube link, embedded and played on the entry page. Optional "Watch on YouTube" action. One click from any collection, then play. |
 | A website's link | Goes in Action (button text + link), not Media. Screenshots go in Media. |
 | Materials for a poem or video | Leave blank. |
-| A project from 2020 that's still going | Year 2020, status `ongoing`. Shown as "2020 · ongoing"; surfaced by "What I'm up to". |
+| A project from 2020 that's still going | Year 2020, status `ongoing`. Shown as "2020 · ongoing". |
 | A project from 2020–2026 that's finished | Year 2020, status `resting`. Sits at 2020 in the river. Feature it via curation if wanted. |
 | jefflivers.com (the professional site) | Kept as an entry: kind `website`, relation `made`, topic `professional`, Action = jefflivers.com. |
 | "What music I'm listening to" becomes interactive | Edit the same entry (§15.3). |
@@ -620,7 +613,7 @@ Captured from the working session, including Jeff's own comments and reversals.
 13. **Materials field added** (museum-label style), optional. Jeff noted it doesn't fit poems or videos; resolved by leaving it blank there.
 14. **Topics added as a loose field.** Emerged from Jeff's card sort (professional, political, community, educational). Jeff: topics are mainly for building collections internally, and some mess is acceptable. Materials and topics are separate fields.
 15. **Kinds are strict but extensible.** Jeff wanted flexibility (e.g. glassblowing). "Strict" means added on purpose, not frozen.
-16. **Year = start year only.** A start/end range was proposed; Jeff pushed back because many projects never formally end and deciding "done or not" adds friction. Status `ongoing` signals liveness; "What I'm up to" surfaces current work.
+16. **Year = start year only.** A start/end range was proposed; Jeff pushed back because many projects never formally end and deciding "done or not" adds friction. Status `ongoing` signals liveness.
 17. **"Where" means where Jeff was.** Agreed, including for loved things.
 18. **Copyright on loved things** flagged and accepted.
 19. **jefflivers.com stays** as an entry.
@@ -647,6 +640,7 @@ Captured from the working session, including Jeff's own comments and reversals.
 40. **Person pages removed.** Jeff cut them. People stays as a field (plain text on entry pages, and usable in filters and collection rules), but no page is generated per person.
 41. **About page deferred.** Not part of the MVP; to be added later.
 42. **Build-review fixes adopted** (from an outside review of the build plan): reserved slugs, redirects from old URLs, stored vocab values as slugs with display names, Action links may be site paths, and media items are either YouTube links or images.
+43. **Jeff's calls (2026-12-17):** Home is favorites, the rooms and a link to Everything, nothing automatic; loved work may be posted in full, with credit, at Jeff's discretion; no rule to ask friends before naming them.
 
 ---
 
@@ -661,7 +655,7 @@ These are deliberately undecided. Each has a recommended default so building isn
 | Final kind list | Use §6.1; extend as entries are written. |
 | Final place list | Use §6.4; extend as needed. |
 | Starter topics | Let them emerge; tidy after ~30 entries. |
-| Which collections at launch | 1–2 (e.g. Paper, What I'm up to), plus Friends' websites if those entries exist. |
+| Which collections at launch | 1–2 (e.g. Paper), plus Friends' websites if those entries exist. |
 | Home layout / navigation pattern | Design decision; structure in §10 and §13 applies to any choice. |
 | Collapse/expand toggle for threads in the river | Ship expanded by default; add the toggle only if the list gets long. |
 
@@ -682,7 +676,7 @@ These are deliberately undecided. Each has a recommended default so building isn
 - [ ] Entries can be saved as private drafts with only title, year, kind and relation; drafts never appear on the site; publishing enforces required fields.
 - [ ] Collections support rule mode and picks mode; an entry can appear in many collections; collection pages show title, intro and entries.
 - [ ] Entry pages list the collections they appear in.
-- [ ] Home shows favorites, chosen collections, "What I'm up to" (status = ongoing) and "Lately" (most recently added), plus a link to Everything.
+- [ ] Home shows favorites and the chosen collections (rooms), plus a link to Everything.
 - [ ] Navigation is identical on every page and never changes when content is added.
 - [ ] Content can be exported in a plain, portable format (e.g. JSON) so it outlives any one tool.
 
