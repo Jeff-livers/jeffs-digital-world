@@ -5,11 +5,13 @@ import ActionButton from './ActionButton.astro';
 import Chips from './Chips.astro';
 import { label } from '../lib/vocab';
 import { whenText } from '../lib/when';
-import type { Entry } from '../lib/entries';
+import { mediaType, type Entry } from '../lib/entries';
 interface Props { piece: Entry }
 const { piece } = Astro.props;
 const d = piece.data;
-const items = [d.picture, ...d.media].filter((x): x is string => !!x);
+// A piece with a video shows just the video; its picture is only the card thumbnail.
+const hasVideo = d.media.some((m) => mediaType(m) === 'video');
+const items = (hasVideo ? d.media : [d.picture, ...d.media]).filter((x): x is string => !!x);
 ---
 <section class="piece">
   <h3><a href={`/${piece.id}`}>{d.title} →</a></h3>
