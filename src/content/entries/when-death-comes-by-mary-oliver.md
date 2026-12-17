@@ -8,6 +8,9 @@ one_line: I really love this poem
 visibility: published
 season: spring
 where: san-diego
+action:
+  text: Learn About Mary Oliver
+  link: https://www.poetryfoundation.org/poets/mary-oliver
 layout: auto
 ---
 ## [When death comes](https://allpoetry.com/poem/17399370-When-death-comes-by-Mary-J-Oliver)
