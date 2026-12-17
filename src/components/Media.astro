@@ -1,6 +1,7 @@
 ---
 // An entry's picture and/or media items: YouTube links embed, images show.
 // With `flip`, the images become one page-flipping viewer (videos still embed below it).
+// Each image links to its full-size original; Lightbox.astro shows it on black instead.
 import YouTube from './YouTube.astro';
 import Flipbook from './Flipbook.astro';
 import Img from './Img.astro';
@@ -13,4 +14,4 @@ const images = items.filter((item) => mediaType(item) === 'image');
 {flip && <Flipbook pages={images} title={title} />}
 {items.map((item, i) => mediaType(item) === 'video'
   ? <YouTube url={item} title={title} />
-  : !flip && <p><Img src={item} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} /></p>)}
+  : !flip && <p><a class="zoom" href={encodeURI(item)} aria-label={`${title}: view full screen`}><Img src={item} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} /></a></p>)}

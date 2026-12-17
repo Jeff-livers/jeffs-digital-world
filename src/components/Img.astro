@@ -8,16 +8,18 @@ interface Props {
   src: string;
   alt: string;
   sizes?: string;
+  widths?: number[]; // the copies to make; default suits full-width images
   loading?: 'lazy' | 'eager';
   class?: string;
 }
-const { src, alt, sizes = '(max-width: 800px) 100vw, 800px', loading = 'lazy', class: className } = Astro.props;
+const { src, alt, sizes = '(max-width: 800px) 100vw, 800px', widths: wanted = [480, 800, 1200, 1600], loading = 'lazy', class: className } = Astro.props;
 const img = mediaImage(src);
 if (!img) throw new Error(`Image "${src}" isn't in src/assets/media (upload it in Pages CMS → Media)`);
 const isGif = /\.gif$/i.test(src);
-// Never wider than 1600px: bigger than any screen needs here.
-const widths = [480, 800, 1200, 1600].filter((w) => w < img.width);
-if (img.width <= 1600) widths.push(img.width);
+// Never wider than the largest width asked for (1600px by default).
+const max = Math.max(...wanted);
+const widths = wanted.filter((w) => w < img.width);
+if (img.width <= max) widths.push(img.width);
 ---
 {isGif
   ? <img src={img.src} alt={alt} width={img.width} height={img.height} loading={loading} decoding="async" class={className} />
