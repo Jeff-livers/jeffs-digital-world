@@ -6,6 +6,7 @@ relation: made
 added: 2026-12-06
 one_line: My thoughts on why you should turn off your phone when you go to bed
 visibility: published
+where: salida
 layout: auto
 ---
 The other day, I was looking through my resume, and I was immediately hit with a stiff wall of emotion that I can only describe as “watching time pass you by”. The little watch on my wrist keeps on ticking, no matter how hard I try to stop it. I had to sit back for a second and let it sink it. I looked at all these past experiences on this piece of paper that defined my life. So many phases of my life, memories, people that have come in and out, and passing experiences that I will never be able to go back to. I looked over at my phone sitting next to me and It became immediately clear how I spent my time. Hours of my days slipping away into the endless scroll.  
