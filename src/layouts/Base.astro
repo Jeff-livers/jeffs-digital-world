@@ -2,8 +2,9 @@
 import Lightbox from '../components/Lightbox.astro';
 // Page shell: the same nav on every page (spec §13.1).
 // Look carried over from the old jeffsdigitalworld.com: Roboto Mono, warm off-white, grey cards, navy hover.
-interface Props { title: string }
-const { title } = Astro.props;
+// `space`: the page starts in dark space (home-earth); the nav keeps the same links, in light text.
+interface Props { title: string; space?: boolean }
+const { title, space = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,7 +17,7 @@ const { title } = Astro.props;
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={{ space }}>
     <nav><a href="/">home</a> · <a href="/everything">everything</a> · <a href="/collections">collections</a></nav>
     <main>
       <slot />
@@ -32,6 +33,9 @@ const { title } = Astro.props;
     --card: #F3F3F4;
     --navy: #001F69;
     --quiet: #555;
+    --space: #0E0A1F;
+    --starlight: #E9E6F5;
+    --top: 86px; /* body's top padding + the nav's height and margin: where page content starts */
   }
   * { box-sizing: border-box; }
   body {
@@ -43,7 +47,10 @@ const { title } = Astro.props;
     padding: 32px 24px 64px;
     line-height: 1.6;
   }
-  nav { font-size: 0.85rem; margin-bottom: 32px; color: var(--quiet); }
+  nav { font-size: 0.85rem; line-height: 22px; margin-bottom: 32px; color: var(--quiet); }
+  body.space { overflow-x: clip; }
+  body.space nav, body.space nav a { color: var(--starlight); }
+  body.space nav { position: relative; z-index: 1; } /* stays in front of Home's space section, which reaches up behind it */
   a { color: var(--ink); }
   img, iframe { display: block; max-width: 100%; }
   img { height: auto; }
@@ -87,7 +94,7 @@ const { title } = Astro.props;
   .details dt { color: var(--quiet); }
   .details dd { margin: 0; }
   .story { margin: 32px 0; }
-  .thing { margin-bottom: 8px; }
+  .thing { margin-bottom: 24px; }
   .button {
     display: inline-flex; align-items: center; gap: 8px;
     background: var(--card); color: var(--ink); border-radius: 999px;
@@ -112,6 +119,7 @@ const { title } = Astro.props;
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   @media (max-width: 480px) {
+    :root { --top: 78px; }
     h1 { font-size: 1.75rem; }
     body { padding: 24px 16px 48px; }
     .card { padding: 16px 20px; }

@@ -70,12 +70,21 @@ const collectionsCol = defineCollection({
 });
 
 // Home (spec §10): favorites (entries, in order) and rooms (collections, in order).
+// Spots (home-earth): the clickable places on the Earth. `link` is an entry slug, `c/<collection>`,
+// `everything` or `collections`; x/y are percent across/down the Earth picture (the spot's middle).
 // The file() loader reads a YAML object whose keys become IDs, so home.yml holds one key, `home:`.
 const home = defineCollection({
   loader: file('./src/content/home.yml'),
   schema: z.object({
     favorites: z.array(reference('entries')),
     rooms: z.array(reference('collectionsCol')),
+    spots: z.array(z.object({
+      link: z.string().min(1),
+      name: z.string().optional(),      // blank = the entry's or collection's title
+      x: z.number().min(0).max(100),
+      y: z.number().min(0).max(100),
+      picture: z.string().optional(),   // your drawing, later; blank = a placeholder square
+    })).default([]),
   }),
 });
 
