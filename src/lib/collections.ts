@@ -4,13 +4,13 @@ import { byWhen } from './when';
 
 type Rule = NonNullable<Collection['data']['rule']>;
 
-// Every condition that is set must match.
+// Every condition that is set must match. An empty list (Pages CMS saves `where: []`) counts as not set.
 function matches(all: Entry[], e: Entry, r: Rule) {
   const d = e.data;
-  if (r.kind && !r.kind.includes(d.kind)) return false;
+  if (r.kind?.length && !r.kind.includes(d.kind)) return false;
   if (r.relation && d.relation !== r.relation) return false;
   if (r.status && d.status !== r.status) return false;
-  if (r.where && !(d.where && r.where.includes(d.where))) return false;
+  if (r.where?.length && !(d.where && r.where.includes(d.where))) return false;
   if (r.topic && !d.topics.includes(r.topic)) return false;
   if (r.has_pieces !== undefined && isThread(all, e) !== r.has_pieces) return false;
   if (r.has_people !== undefined && d.people.length > 0 !== r.has_people) return false;
