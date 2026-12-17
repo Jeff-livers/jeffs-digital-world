@@ -16,7 +16,7 @@
 | Editing dashboard | **Pages CMS** | Form-based editing that commits to GitHub for Jeff: no manual commits, no agent needed per update. |
 | Hosting | **Cloudflare Pages** (already in use) | Rebuilds automatically on every commit. |
 | Videos | YouTube, embedded | Already where they live. |
-| Images | `public/media/` in the repo | Simple. Revisit only if the repo gets heavy. |
+| Images | `src/assets/media/` in the repo, served at `/media/…` | Astro makes small WebP copies at build time (`Img.astro`); originals stay in the repo. `npm run check` warns about uploads over 5 MB. Revisit (e.g. Cloudflare R2) if uploads near ~500 MB. |
 
 **Not in v1:** a database, user accounts, comments, search, the community song board (it will be its own separate small app with its own storage, linked as an entry), the About page, person pages.
 
@@ -29,12 +29,13 @@
 ├─ .pages.yml                     ← Pages CMS config (the editing form)
 ├─ astro.config.mjs
 ├─ package.json
-├─ public/
-│  └─ media/                      ← uploaded images, scans, screenshots
+├─ public/                        ← favicon, _redirects
 ├─ scripts/
 │  ├─ import-drafts.mjs           ← one-time: drafts-tool JSON → .md files
 │  └─ check.mjs                   ← warnings-only hygiene report (fuzzy checks)
 └─ src/
+   ├─ assets/
+   │  └─ media/                   ← uploaded images, scans, screenshots, PDFs (Pages CMS Media)
    ├─ content.config.ts           ← the schema (source of truth for fields)
    ├─ content/
    │  ├─ entries/                 ← one .md per entry; filename = slug
@@ -112,6 +113,8 @@ The story goes here as normal paragraphs. May be empty.
 The **filename is the slug and the permanent address.** Renaming the title never renames the file. If a slug is taken, add `-2`. Slugs: lowercase letters, digits and hyphens only, and not in `RESERVED_SLUGS`.
 
 **Media rule:** each `media` item is either a **YouTube video** (the value starts with `https://www.youtube.com/`, `https://youtube.com/` or `https://youtu.be/`) or an **image** (a path under `/media/` ending in `.jpg`, `.jpeg`, `.png`, `.gif` or `.webp`). Anything else is a build error. PDFs and other downloads go in `action`, never in `media`.
+
+**Image files:** `picture` and image `media` paths are `/media/<file name>` and must match a file in `src/assets/media/` (any capitalization of the extension). For a published entry, a missing file is a build error; drafts are skipped. Every upload is also served as-is at `/media/<file name>`, so `action` links to PDFs work.
 
 ---
 
@@ -290,7 +293,7 @@ Illustrative only. **Check every field type against the current Pages CMS docs b
   - `kind`, `relation`, `status`, `where`, `layout`, `visibility`: select, with options copied from `vocab.ts`. Each option's **stored value is the slug** (`web-art`) and its **label is the display name** (`web art`), if Pages CMS supports value/label pairs; if not, show the slug.
   - **When's middle dropdown:** two selects in the CMS (`season`, `month`), since a single grouped dropdown may not be supported. The schema rejects having both.
   - `people`, `topics`, `media`: lists of strings (media as image/file uploads plus URLs)
-  - `picture`: image upload to `public/media`
+  - `picture`: image upload to `src/assets/media` (Pages CMS `media.input`; `media.output` is `/media`)
   - `action`: object (text, link)
   - `part_of`: **a reference/relation field if Pages CMS supports one, otherwise a string holding the parent's slug.** The build check catches typos either way.
   - `added`: date, defaulting to today
