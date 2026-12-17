@@ -39,3 +39,11 @@ home:
       picture: /media/icon-slackline.png
       x: 70
       y: 48
+    - link: c/writing
+      picture: /media/icon-writing.png
+      x: 45
+      y: 82
+    - link: professional-website
+      picture: /media/icon-professional-website.png
+      x: 73
+      y: 77
