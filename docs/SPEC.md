@@ -385,9 +385,9 @@ With **Layout = `auto`** (the default), the layout is chosen from kind, relation
 
 | Layout | Used for | What it shows |
 |---|---|---|
-| **A. Wall label (lives elsewhere)** | Kinds that live on another site or are physical: `website`, `app`, `game` (if external), `zine`, `print`, `cutout`, `physical build`, `photo`/`music` when loved; **all loved entries** | Picture/media at top → title → meta line (year · kind · where · status) → one line → materials (if set) → story (if set) → people → **Action button** |
-| **B. The thing itself (lives on JDW)** | `video` (embedded), `web art`, `writing` (made), `photo` (made) | The thing fills the page (embedded video, the art piece, the text, the image) → a slim wall-label strip below (title · year · kind) → one line → story, people, optional action ("Watch on YouTube") |
-| **C. Thread** | Any entry that has pieces, whatever its kind (takes priority over A and B in `auto`) | Picture → title → meta → one line → story → the thread's own Media (e.g. a photo gallery) → **each piece inline** (videos embedded and playable, images shown, website pieces with their button), each with a link to the piece's own page |
+| **A. Wall label (lives elsewhere)** | Kinds that live on another site or are physical: `website`, `app`, `game` (if external), `zine`, `print`, `cutout`, `physical build`, `photo`/`music` when loved; **all loved entries** | Title → meta line (year · kind · where · status) → one line → picture/media → materials (if set) → story (if set) → people → **Action button** |
+| **B. The thing itself (lives on JDW)** | `video` (embedded), `web art`, `writing` (made), `photo` (made) | Title → meta line (year · kind) → one line → the thing fills the page (embedded video, the art piece, the text, the image) → story, people, optional action ("Watch on YouTube") |
+| **C. Thread** | Any entry that has pieces, whatever its kind (takes priority over A and B in `auto`) | Title → meta → one line → picture → story → the thread's own Media (e.g. a photo gallery) → **each piece inline** (videos embedded and playable, images shown, website pieces with their button), each with a link to the piece's own page |
 
 Every entry page also shows:
 - "part of [Thread] →" if `Part of` is set.
@@ -396,20 +396,22 @@ Every entry page also shows:
 - A back link that returns to wherever the visitor came from (not to a fixed parent). **If the visitor arrived directly** (e.g. from a shared link), the back link goes to **Home**, the front door that orients a newcomer. Everything is a deeper, "level 2" place for interested visitors, so it is not the default.
 - A quiet "see everything →" link below "appears in", so curious visitors still have the deeper path.
 
+**Title first, in every layout.** The title, meta line and one line always open the page; the picture, media or the thing itself comes after them. *(Decided Dec 17, 2026: Jeff wanted the title on top across the board, writing included.)*
+
 **Wireframe: Layout A (wall label).** Every block marked "only if set" disappears when empty.
 
 ```
 ┌──────────────────────────────────────────────┐
 │ ← home                                       │
+│ Zine Queen                                   │  ← title
+│ 2026 · zine · Salida                         │  ← meta line
+│ My very first zine, inspired by Henri        │  ← one line
+│ Matisse.                                     │
 │ ┌──────────────────────────────────────────┐ │
 │ │        [ picture or media ]              │ │
 │ │  (screenshots, scans, photos; swipe      │ │
 │ │   if there's more than one)              │ │
 │ └──────────────────────────────────────────┘ │
-│ Zine Queen                                   │  ← title
-│ 2026 · zine · Salida                         │  ← meta line
-│ My very first zine, inspired by Henri        │  ← one line
-│ Matisse.                                     │
 │ Materials: risograph on paper                │  ← only if set
 │ [the story, as plain paragraphs]             │  ← only if set
 │ with Meg                                     │  ← only if set
@@ -420,7 +422,7 @@ Every entry page also shows:
 └──────────────────────────────────────────────┘
 ```
 
-**No-picture fallback:** the picture block disappears and the title moves to the top. An entry with only the required fields (title, meta line, one line, "appears in") still renders as a clean, complete page.
+**No-picture fallback:** the picture block disappears. An entry with only the required fields (title, meta line, one line, "appears in") still renders as a clean, complete page.
 
 **Loved writing (poems, etc.)** uses Layout A, not B: Jeff's one line about why it matters, at most a short excerpt, and a link to the real work. Never host a full copyrighted work. The same applies to loved photos, paintings and albums.
 
