@@ -3,8 +3,9 @@
 // this file turns that path into the image Astro knows about.
 import type { ImageMetadata } from 'astro';
 
+// Images in any capitalization (.jpg, .JPG, .Png). Other files (PDFs) aren't loaded here.
 const files = import.meta.glob<ImageMetadata>(
-  '../assets/media/*.{jpg,jpeg,png,gif,webp,JPG,JPEG,PNG,GIF,WEBP}',
+  '../assets/media/*.{[jJ][pP][gG],[jJ][pP][eE][gG],[pP][nN][gG],[gG][iI][fF],[wW][eE][bB][pP]}',
   { eager: true, import: 'default' },
 );
 

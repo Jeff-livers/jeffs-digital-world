@@ -13,7 +13,7 @@ const { entry, Content, hasStory, status, pieces } = Astro.props;
 const d = entry.data;
 const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)];
 ---
-{d.picture && <Media items={[d.picture]} title={d.title} />}
+{d.picture && <Media items={[d.picture]} title={d.title} eager />}
 <h1>{d.title}</h1>
 <Chips items={meta} />
 {d.one_line && <p class="lead">{d.one_line}</p>}

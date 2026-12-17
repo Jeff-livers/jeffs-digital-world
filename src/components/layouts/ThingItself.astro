@@ -14,7 +14,7 @@ const d = entry.data;
 const isText = d.kind === 'writing';
 const items = d.media.length > 0 ? d.media : [d.picture].filter((x): x is string => !!x);
 ---
-{isText ? hasStory && <div class="story thing"><Content /></div> : <div class="thing"><Media items={items} title={d.title} /></div>}
+{isText ? hasStory && <div class="story thing"><Content /></div> : <div class="thing"><Media items={items} title={d.title} eager /></div>}
 <div class="strip">
   <h1>{d.title}</h1>
   <Chips items={[whenText(entry), label(d.kind)]} />

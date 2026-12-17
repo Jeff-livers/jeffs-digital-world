@@ -13,7 +13,7 @@ const d = entry.data;
 const items = [d.picture, ...d.media].filter((x): x is string => !!x);
 const meta = [whenText(entry), label(d.kind), d.where && label(d.where), status && label(status)];
 ---
-<Media items={items} title={d.title} />
+<Media items={items} title={d.title} eager />
 <h1>{d.title}</h1>
 <Chips items={meta} />
 {d.one_line && <p class="lead">{d.one_line}</p>}

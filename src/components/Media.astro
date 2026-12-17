@@ -3,9 +3,10 @@
 import YouTube from './YouTube.astro';
 import Img from './Img.astro';
 import { mediaType } from '../lib/entries';
-interface Props { items: string[]; title: string }
-const { items, title } = Astro.props;
+// `eager`: this is the top of the page, so load the first image right away.
+interface Props { items: string[]; title: string; eager?: boolean }
+const { items, title, eager = false } = Astro.props;
 ---
-{items.map((item) => mediaType(item) === 'video'
+{items.map((item, i) => mediaType(item) === 'video'
   ? <YouTube url={item} title={title} />
-  : <p><Img src={item} alt={title} /></p>)}
+  : <p><Img src={item} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} /></p>)}
