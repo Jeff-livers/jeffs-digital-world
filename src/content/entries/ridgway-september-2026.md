@@ -7,7 +7,6 @@ added: 2026-12-16
 one_line: Visiting Toni in Ridgway
 visibility: published
 season: fall
-month: 9
 where: on-the-road
 people:
   - Toni
