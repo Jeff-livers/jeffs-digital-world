@@ -17,9 +17,12 @@ function validateAll(all: Entry[], cols: Collection[], homes: Home[]) {
     if (RESERVED_SLUGS.includes(e.id)) throw new Error(`Entry "${e.id}": "${e.id}" is a reserved slug`);
     if (!SLUG.test(e.id)) throw new Error(`Entry "${e.id}": filename must be lowercase letters, digits and hyphens only`);
 
-    // Every image an entry uses must be an uploaded file (src/assets/media).
-    for (const path of [e.data.picture, ...e.data.media.filter((m) => mediaType(m) === 'image')]) {
-      if (path && !mediaImage(path)) throw new Error(`Entry "${e.id}": image "${path}" isn't in src/assets/media (upload it in Pages CMS → Media, or fix the file name)`);
+    // Every image a published entry uses must be an uploaded file (src/assets/media).
+    // Drafts are skipped: they aren't shown, so a half-finished one can't stop a deploy.
+    if (e.data.visibility === 'published') for (const path of [e.data.picture, ...e.data.media.filter((m) => mediaType(m) === 'image')]) {
+      if (!path || mediaImage(path)) continue;
+      if (!/\.(jpe?g|png|gif|webp)$/i.test(path)) throw new Error(`Entry "${e.id}": "${path}" isn't a .jpg, .png, .gif or .webp image (export it as JPG or PNG and upload that)`);
+      throw new Error(`Entry "${e.id}": image "${path}" isn't in src/assets/media (upload it in Pages CMS → Media, or fix the file name)`);
     }
 
     const parent = e.data.part_of?.id;

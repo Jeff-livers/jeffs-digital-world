@@ -7,8 +7,12 @@ import type { APIRoute } from 'astro';
 const DIR = 'src/assets/media';
 
 export async function getStaticPaths() {
-  const files = (await readdir(DIR)).filter((f) => !f.startsWith('.'));
-  return files.map((file) => ({ params: { file } }));
+  // Files only (a folder here would break the build), hidden files skipped.
+  // The real name travels in props: Astro URL-encodes params, so "#" or "?" in a
+  // name would otherwise point at a file that doesn't exist.
+  const files = (await readdir(DIR, { withFileTypes: true }))
+    .filter((f) => f.isFile() && !f.name.startsWith('.'));
+  return files.map((f) => ({ params: { file: f.name }, props: { name: f.name } }));
 }
 
-export const GET: APIRoute = async ({ params }) => new Response(await readFile(`${DIR}/${params.file}`));
+export const GET: APIRoute = async ({ props }) => new Response(await readFile(`${DIR}/${props.name}`));

@@ -5,11 +5,12 @@ import YouTube from './YouTube.astro';
 import Flipbook from './Flipbook.astro';
 import Img from './Img.astro';
 import { mediaType } from '../lib/entries';
-interface Props { items: string[]; title: string; flip?: boolean }
-const { items, title, flip = false } = Astro.props;
+// `eager`: this is the top of the page, so load the first image right away.
+interface Props { items: string[]; title: string; flip?: boolean; eager?: boolean }
+const { items, title, flip = false, eager = false } = Astro.props;
 const images = items.filter((item) => mediaType(item) === 'image');
 ---
 {flip && <Flipbook pages={images} title={title} />}
-{items.map((item) => mediaType(item) === 'video'
+{items.map((item, i) => mediaType(item) === 'video'
   ? <YouTube url={item} title={title} />
-  : !flip && <p><Img src={item} alt={title} /></p>)}
+  : !flip && <p><Img src={item} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} /></p>)}
