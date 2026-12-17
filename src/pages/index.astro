@@ -78,7 +78,8 @@ const ICONS: Record<string, string> = {
   .stage {
     position: relative;
     aspect-ratio: 1562 / 1638;
-    width: min(100%, (100svh - var(--top) - 16px - 130px) * 1562 / 1638);
+    /* Fits one screen, but never smaller than 320px: on a sideways phone the page scrolls instead. */
+    width: min(100%, max(320px, (100svh - var(--top) - 16px - 130px) * 1562 / 1638));
   }
   h1 { margin: 0; }
   /* The title scan is dark ink; flip it to light so it reads on space. */
