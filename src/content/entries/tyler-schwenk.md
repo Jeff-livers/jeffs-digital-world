@@ -5,7 +5,7 @@ kind: website
 relation: loved
 added: 2026-12-16
 one_line: Tyler's 10/10 awesome website and the biggest inspiration for this site
-visibility: draft
+visibility: published
 people:
   - Tyler
 picture: /media/tyler-schwenk-website-screenshot.jpg

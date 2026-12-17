@@ -1,7 +1,17 @@
 title: Friends' websites
 intro: Websites my friends made.
-mode: rule
+mode: picks
 rule:
-  kind: [website]
+  kind:
+    - website
   relation: loved
-  has_people: true
+  has_people: false
+  where: []
+picks:
+  - tyler-schwenk
+  - kyle-s-website
+  - tava-kessler
+  - lamb-bear-elevations
+  - samuels-film
+  - franky-hanen
+  - vish-ventures
