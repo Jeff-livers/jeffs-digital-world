@@ -10,8 +10,14 @@ import { mediaType } from '../lib/entries';
 interface Props { items: string[]; title: string; flip?: boolean; eager?: boolean }
 const { items, title, flip = false, eager = false } = Astro.props;
 const images = items.filter((item) => mediaType(item) === 'image');
+// Link to the original; the file name is encoded whole, so # ? and % in names work.
+const fullSize = (path: string) => {
+  const name = path.replace(/^\/media\//, '');
+  let plain = name; try { plain = decodeURIComponent(name); } catch {}
+  return `/media/${encodeURIComponent(plain)}`;
+};
 ---
 {flip && <Flipbook pages={images} title={title} />}
 {items.map((item, i) => mediaType(item) === 'video'
   ? <YouTube url={item} title={title} />
-  : !flip && <p><a class="zoom" href={encodeURI(item)} aria-label={`${title}: view full screen`}><Img src={item} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} /></a></p>)}
+  : !flip && <p><a class="zoom" href={fullSize(item)} aria-label={`${title}: view full screen`}><Img src={item} alt={title} loading={eager && i === 0 ? 'eager' : 'lazy'} /></a></p>)}

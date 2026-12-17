@@ -70,6 +70,8 @@ const filters = [
     }
     form.addEventListener('change', apply);
     apply();
+    // Back from an entry: the browser puts the old choices back after load, without a change event.
+    window.addEventListener('pageshow', apply);
   </script>
 </Base>
 
