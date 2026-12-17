@@ -9,5 +9,8 @@ visibility: published
 people:
   - Kyle
 picture: /media/kyles-website.jpg
+action:
+  text: Check it out
+  link: https://kylewuzhere.com/#/welcome/
 layout: auto
 ---
