@@ -35,7 +35,7 @@ const ICONS: Record<string, string> = {
         <Image class="earth-image" src={earth} alt="" widths={[400, 800, 1258]} sizes="(max-width: 800px) 90vw, 700px" format="webp" quality={85} loading="eager" />
         {spots.map((s) => (
           <a class="spot" href={s.href} title={s.name} style={`left: ${s.x}%; top: ${s.y}%`}>
-            <span class="spot-art" aria-hidden="true">{s.picture ? <Img src={s.picture} alt="" sizes="72px" widths={[72, 144, 216]} /> : (ICONS[s.href] ?? '⭐')}</span>
+            <span class:list={['spot-art', { drawn: s.picture }]} aria-hidden="true">{s.picture ? <Img src={s.picture} alt="" sizes="120px" widths={[120, 240, 360]} /> : (ICONS[s.href] ?? '⭐')}</span>
             <span class="sr-only">{s.name}</span>
           </a>
         ))}
@@ -113,11 +113,17 @@ const ICONS: Record<string, string> = {
     transition: transform 0.15s ease, outline-color 0.15s ease, background 0.15s ease;
     outline: 3px solid transparent; outline-offset: 2px;
   }
-  .spot-art :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .spot-art :global(img) { width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; }
   .spot:hover .spot-art, .spot:focus-visible .spot-art {
     transform: translateY(-6px);
     outline-color: #FFD84D;
     background: rgba(14, 10, 31, 0.35);
+  }
+  /* Jeff's drawings: no box; they lift and glow around their own shape. */
+  .spot-art.drawn { transition: transform 0.15s ease, filter 0.15s ease; }
+  .spot:hover .spot-art.drawn, .spot:focus-visible .spot-art.drawn {
+    outline-color: transparent; background: none;
+    filter: drop-shadow(0 0 4px #FFD84D) drop-shadow(0 0 10px rgba(255, 216, 77, 0.6));
   }
   .spot:focus-visible { outline: none; }
 
