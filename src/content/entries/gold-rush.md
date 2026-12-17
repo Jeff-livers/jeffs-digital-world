@@ -1,17 +1,15 @@
 ---
-title: Gold Rush
+title: Gold Rush Rave
 year: 2026
-month: 8
 kind: video
 relation: made
+added: 2026-12-16
 one_line: Party Till AM
+visibility: draft
+month: 8
 where: salida
-people: []
-topics: []
 picture: /media/gold-rush-thumbnail.jpg
 media:
   - https://www.youtube.com/watch?v=3S7zXYDCjM4
 layout: auto
-visibility: draft
-added: 2026-12-16
 ---
