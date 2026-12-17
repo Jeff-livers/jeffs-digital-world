@@ -8,6 +8,7 @@ one_line: One of the OG 1 pager web art sites I made
 visibility: published
 month: 2
 where: salida
+picture: /media/Screenshot 2026-12-16 at 5.59.10 PM.jpg
 action:
   text: Check it out
   link: https://jean-henry.ephemeral-unicorn.workers.dev/
