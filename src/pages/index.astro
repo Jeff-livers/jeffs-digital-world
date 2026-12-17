@@ -65,7 +65,7 @@ const ICONS: Record<string, string> = {
 
 <style>
   /* Space: starts at the very top of the page (behind the nav), Jeff's stars faintly on dark,
-     and ends in a clean edge above the off-white page. Phones see the middle of the star sheet, drawn bigger. */
+     and ends in a clean edge above the off-white page. */
   .world {
     position: relative;
     margin: calc(-1 * var(--top)) calc(50% - 50vw) 0;
@@ -76,7 +76,7 @@ const ICONS: Record<string, string> = {
   .world::before {
     content: '';
     position: absolute; inset: 0; z-index: -1;
-    background: var(--space) url('/stars-light.webp') top center / max(100vw, 900px) auto repeat-y;
+    background: var(--space) url('/stars-light.webp') top center / 560px auto repeat; /* a small tile, repeated both ways */
   }
 
   /* The stage: the curved title with the Earth under it. On phones it's the screen's width (10px each side);
