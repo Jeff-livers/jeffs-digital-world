@@ -1,18 +1,16 @@
 ---
-title: "Tyler Schwenk"
+title: Tyler Schwenk's Website
 year: 2026
 kind: website
 relation: loved
-one_line: "Tylers 10/10 awesome website"
+added: 2026-12-16
+one_line: Tyler's 10/10 awesome website and the biggest inspiration for this site
+visibility: draft
 people:
   - Tyler
-topics: []
 picture: /media/tyler-schwenk-website-screenshot.jpg
-media: []
 action:
   text: Visit the site
   link: https://tyler-schwenk.com/
 layout: auto
-visibility: draft
-added: 2026-12-16
 ---

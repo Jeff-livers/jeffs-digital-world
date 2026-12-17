@@ -1,18 +1,16 @@
 ---
-title: "vish ventures"
+title: Vish Ventures
 year: 2026
 kind: website
 relation: loved
-one_line: "Yet another amazing photographer!"
+added: 2026-12-16
+one_line: Vishal - Yet another amazing photographer!
+visibility: published
 people:
   - Vishal
-topics: []
 picture: /media/vish-ventures-website-screenshot.jpg
-media: []
 action:
   text: Visit the site
   link: https://vish.ventures/
 layout: auto
-visibility: draft
-added: 2026-12-16
 ---
