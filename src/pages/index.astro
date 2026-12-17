@@ -1,7 +1,8 @@
 ---
 // Home (spec §10), home-earth version: Jeff's cut-paper Earth in dark space, with spots
-// (picked in home.yml) that link to collections and entries. Below, back on paper:
-// What I'm up to, Lately, and a link to Everything. Each section disappears when it has nothing to show.
+// (picked in home.yml) that link to collections and entries. Below, back on paper: Jeff's
+// favorites (home.yml, in order) and a button to Everything. Rooms, What I'm up to and Lately
+// aren't shown here (Jeff, 2026-12-17).
 import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
 import Img from '../components/Img.astro';
@@ -9,17 +10,15 @@ import { Image } from 'astro:assets';
 import titleArc from '../assets/title-arc.png'; // the title scan's letters set along the Earth's edge (scripts/title-arc.py)
 import earth from '../assets/earth.png';
 import pokeAround from '../assets/poke-around.png'; // Jeff's handwriting, made light (scripts/ink.py)
-import { getAllEntries, getAllCollections, homeSpots, lately } from '../lib/entries';
-import { resolveCollection } from '../lib/collections';
+import { getAllEntries, getHome, homeSpots, published } from '../lib/entries';
 
 const all = await getAllEntries();
-const cols = await getAllCollections();
+const home = await getHome();
 const spots = await homeSpots();
 
-const upTo = cols.find((c) => c.id === 'up-to');
-const upToEntries = upTo ? resolveCollection(all, upTo) : [];
-
-const recent = lately(all);
+// Favorites in the order picked; drafts are left out.
+const pub = new Map(published(all).map((e) => [e.id, e]));
+const favorites = home.data.favorites.map((f) => pub.get(f.id)).filter((e) => !!e);
 
 // Placeholder icons until Jeff's drawings go in each spot's picture. A new spot gets a star.
 const ICONS: Record<string, string> = {
@@ -45,21 +44,14 @@ const ICONS: Record<string, string> = {
   </section>
 
   <div class="ground">
-    {upTo && upToEntries.length > 0 && (
+    {favorites.length > 0 && (
       <section>
-        <h2><a href="/c/up-to">{upTo.data.title}</a></h2>
-        <ul class="cards">{upToEntries.map((entry) => <EntryCard entry={entry} />)}</ul>
+        <h2>Favorites</h2>
+        <ul class="cards">{favorites.map((entry) => <EntryCard entry={entry} />)}</ul>
       </section>
     )}
 
-    {recent.length > 0 && (
-      <section>
-        <h2>Lately</h2>
-        <ul class="cards">{recent.map((entry) => <EntryCard entry={entry} />)}</ul>
-      </section>
-    )}
-
-    <p class="everything"><a class="card" href="/everything"><span class="card-title">See everything</span><span class="card-arrow" aria-hidden="true">→</span></a></p>
+    <p class="everything"><a class="card" href="/everything"><span class="card-title">See everything else</span><span class="card-arrow" aria-hidden="true">→</span></a></p>
   </div>
 </Base>
 
