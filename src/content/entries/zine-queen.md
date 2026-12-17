@@ -8,6 +8,7 @@ one_line: My very first Zine, inspired by Henri Matisse
 visibility: published
 where: salida
 materials: Paper cutout
+picture: /media/zine-queen-1.webp
 media:
   - /media/zine-queen-1.webp
   - /media/zine-queen-2.webp
