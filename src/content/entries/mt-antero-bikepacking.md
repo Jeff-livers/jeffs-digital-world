@@ -5,6 +5,7 @@ kind: video
 relation: made
 added: 2026-12-06
 one_line: Bikepacking with Patrick
+picture: /media/mt-antero-bikepacking-youtube-thumbnail.jpg
 visibility: published
 season: spring
 where: salida
