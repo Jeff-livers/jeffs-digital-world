@@ -8,3 +8,27 @@ home:
   rooms:
     - paper
     - threads
+  # The clickable spots on the Earth. x and y are percent across and down the Earth picture.
+  spots:
+    - link: c/videos
+      x: 22
+      y: 14
+    - link: c/web-art
+      x: 15
+      y: 30
+    - link: c/friends
+      name: friends
+      x: 8
+      y: 55
+    - link: what-music-im-listening-to
+      x: 33
+      y: 55
+    - link: c/paper
+      x: 60
+      y: 28
+    - link: how-to-play-fishbowl
+      x: 83
+      y: 30
+    - link: salida-slackline-club
+      x: 70
+      y: 48

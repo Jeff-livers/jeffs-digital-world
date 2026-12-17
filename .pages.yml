@@ -252,3 +252,34 @@ content:
             pattern:
               regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
               message: Lowercase letters, digits and hyphens only
+          - name: spots
+            label: Spots on the Earth
+            type: object
+            list: true
+            description: The clickable places on the Earth.
+            fields:
+              - name: link
+                type: string
+                required: true
+                description: "An entry slug (how-to-play-fishbowl), a collection (c/videos), everything or collections."
+                pattern:
+                  regex: '^(c/)?[a-z0-9]+(-[a-z0-9]+)*$'
+                  message: "An entry slug, or c/ and a collection slug"
+              - name: name
+                type: string
+                description: Leave blank to use the entry's or collection's title.
+              - name: x
+                label: Across (%)
+                type: number
+                required: true
+                description: 0 = left edge of the Earth, 100 = right edge.
+                options: { min: 0, max: 100, step: 1 }
+              - name: y
+                label: Down (%)
+                type: number
+                required: true
+                description: 0 = top of the Earth, 100 = bottom.
+                options: { min: 0, max: 100, step: 1 }
+              - name: picture
+                type: image
+                description: Your drawing for this spot. Leave blank for a placeholder square.

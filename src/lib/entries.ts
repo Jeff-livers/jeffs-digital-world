@@ -53,6 +53,34 @@ function validateAll(all: Entry[], cols: Collection[], homes: Home[]) {
   for (const r of home.data.rooms) {
     if (!colSlugs.has(r.id)) throw new Error(`Home: room "${r.id}" isn't a collection`);
   }
+  for (const s of home.data.spots) {
+    const to = spotTarget(s.link, bySlug, cols);
+    if (!to) throw new Error(`Home: spot "${s.link}" doesn't match an entry, a collection (c/<slug>), "everything" or "collections"`);
+    if (s.picture && !mediaImage(s.picture)) throw new Error(`Home: spot "${s.link}": picture "${s.picture}" isn't in src/assets/media`);
+  }
+}
+
+// Where a Home spot goes: its address and the title to show when the spot has no name.
+function spotTarget(link: string, bySlug: Map<string, Entry>, cols: Collection[]) {
+  const l = link.trim().replace(/^\/+|\/+$/g, '');
+  if (l === 'everything') return { href: '/everything', title: 'everything' };
+  if (l === 'collections') return { href: '/collections', title: 'collections' };
+  if (l.startsWith('c/')) {
+    const c = cols.find((c) => c.id === l.slice(2));
+    return c && { href: `/c/${c.id}`, title: c.data.title };
+  }
+  const e = bySlug.get(l);
+  return e && { href: `/${e.id}`, title: e.data.title, draft: e.data.visibility !== 'published' };
+}
+
+// Home's spots, ready to draw: address, name and position. A spot that points to a draft is left off.
+export async function homeSpots() {
+  const { entries, cols, home } = await load();
+  const bySlug = new Map(entries.map((e) => [e.id, e]));
+  return home.data.spots.flatMap((s) => {
+    const to = spotTarget(s.link, bySlug, cols)!;
+    return 'draft' in to && to.draft ? [] : [{ href: to.href, name: s.name || to.title, x: s.x, y: s.y, picture: s.picture }];
+  });
 }
 
 let cache: { entries: Entry[]; cols: Collection[]; home: Home } | undefined;

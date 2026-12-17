@@ -1,85 +1,140 @@
 ---
-// Home (spec §10): Favorites, the rooms, What I'm up to, Lately, and a link to Everything.
-// Each section disappears when it has nothing to show.
+// Home (spec §10), home-earth version: Jeff's cut-paper Earth in dark space, with spots
+// (picked in home.yml) that link to collections and entries. Below, back on paper:
+// What I'm up to, Lately, and a link to Everything. Each section disappears when it has nothing to show.
 import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
+import Img from '../components/Img.astro';
 import { Image } from 'astro:assets';
 import titleScan from '../assets/jeffs-digital-world-title.png';
-import { getAllEntries, getAllCollections, getHome, published, lately } from '../lib/entries';
+import earth from '../assets/earth.png';
+import { getAllEntries, getAllCollections, homeSpots, lately } from '../lib/entries';
 import { resolveCollection } from '../lib/collections';
 
 const all = await getAllEntries();
 const cols = await getAllCollections();
-const home = await getHome();
+const spots = await homeSpots();
 
-// Favorites in the order picked; drafts are left out.
-const pub = new Map(published(all).map((e) => [e.id, e]));
-const favorites = home.data.favorites.map((f) => pub.get(f.id)).filter((e) => !!e);
-
-const colsBySlug = new Map(cols.map((c) => [c.id, c]));
-const rooms = home.data.rooms.map((r) => colsBySlug.get(r.id)).filter((c) => !!c);
-
-const upTo = colsBySlug.get('up-to');
+const upTo = cols.find((c) => c.id === 'up-to');
 const upToEntries = upTo ? resolveCollection(all, upTo) : [];
 
 const recent = lately(all);
 ---
-<Base title="Jeff's Digital World">
+<Base title="Jeff's Digital World" space>
   <header>
     <h1><Image class="title-image" src={titleScan} alt="Jeff's Digital World" widths={[480, 800, 1200, 1600]} sizes="(max-width: 800px) 100vw, 800px" format="webp" quality={85} loading="eager" /></h1>
-    <p class="subtitle">take a look at all my fun projects</p>
   </header>
 
-  {favorites.length > 0 && (
-    <section>
-      <h2>Favorites</h2>
-      <ul class="cards">{favorites.map((entry) => <EntryCard entry={entry} />)}</ul>
-    </section>
-  )}
-
-  {rooms.length > 0 && (
-    <section>
-      <h2>Rooms</h2>
-      <ul class="cards">
-        {rooms.map((c) => (
-          <li>
-            <a class="card" href={`/c/${c.id}`}>
-              <span class="card-info">
-                <span class="card-title">{c.data.title}</span>
-                <span class="card-line">{c.data.intro}</span>
-              </span>
-              <span class="card-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
+  <section class="world" aria-label="Places on the Earth">
+    <div class="pan">
+      <div class="earth">
+        <Image class="earth-image" src={earth} alt="" widths={[520, 800, 1258]} sizes="(max-width: 640px) 520px, 640px" format="webp" quality={85} loading="eager" />
+        {spots.map((s) => (
+          <a class="spot" href={s.href} style={`left: ${s.x}%; top: ${s.y}%`}>
+            <span class="spot-art">{s.picture && <Img src={s.picture} alt="" sizes="72px" widths={[72, 144, 216]} />}</span>
+            <span class="spot-name">{s.name}</span>
+          </a>
         ))}
-      </ul>
-    </section>
-  )}
+      </div>
+    </div>
+    <p class="pan-hint" aria-hidden="true">← drag to look around →</p>
+  </section>
 
-  {upTo && upToEntries.length > 0 && (
-    <section>
-      <h2><a href="/c/up-to">{upTo.data.title}</a></h2>
-      <ul class="cards">{upToEntries.map((entry) => <EntryCard entry={entry} />)}</ul>
-    </section>
-  )}
+  <div class="ground">
+    {upTo && upToEntries.length > 0 && (
+      <section>
+        <h2><a href="/c/up-to">{upTo.data.title}</a></h2>
+        <ul class="cards">{upToEntries.map((entry) => <EntryCard entry={entry} />)}</ul>
+      </section>
+    )}
 
-  {recent.length > 0 && (
-    <section>
-      <h2>Lately</h2>
-      <ul class="cards">{recent.map((entry) => <EntryCard entry={entry} />)}</ul>
-    </section>
-  )}
+    {recent.length > 0 && (
+      <section>
+        <h2>Lately</h2>
+        <ul class="cards">{recent.map((entry) => <EntryCard entry={entry} />)}</ul>
+      </section>
+    )}
 
-  <p class="everything"><a class="card" href="/everything"><span class="card-title">See everything</span><span class="card-arrow" aria-hidden="true">→</span></a></p>
+    <p class="everything"><a class="card" href="/everything"><span class="card-title">See everything</span><span class="card-arrow" aria-hidden="true">→</span></a></p>
+  </div>
 </Base>
 
+<script>
+  // Phones: the Earth is wider than the screen, so start the view in the middle.
+  const pan = document.querySelector<HTMLElement>('.pan');
+  if (pan) pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+</script>
+
+<style is:global>
+  /* Placeholder stars until Jeff's hand-drawn ones arrive. */
+  body.space {
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, var(--starlight) 50%, transparent 51%),
+      radial-gradient(1px 1px at 90px 110px, var(--starlight) 50%, transparent 51%),
+      radial-gradient(2px 2px at 150px 60px, #FFF3B0 50%, transparent 51%),
+      radial-gradient(1px 1px at 60px 170px, var(--starlight) 50%, transparent 51%);
+    background-size: 190px 190px, 230px 230px, 310px 310px, 170px 170px;
+  }
+</style>
+
 <style>
-  header { text-align: center; margin-bottom: 48px; }
-  h1 { margin: 0 0 16px; }
-  .title-image { width: 100%; max-width: clamp(280px, 55vw, 600px); margin: 0 auto; }
-  .subtitle { color: var(--quiet); margin: 0; }
-  section { margin-bottom: 48px; }
+  header { text-align: center; margin-bottom: 24px; }
+  h1 { margin: 0; }
+  /* The title scan is dark ink; flip it to light so it reads on space. */
+  .title-image { width: 100%; max-width: clamp(280px, 55vw, 600px); margin: 0 auto; filter: invert(1); }
+
+  /* The world reaches the screen's edges so phones can pan across it. */
+  .world { margin: 0 calc(50% - 50vw); }
+  .pan { overflow-x: auto; scrollbar-width: none; padding: 24px 0 8px; }
+  .pan::-webkit-scrollbar { display: none; }
+  .earth { position: relative; width: min(100%, 640px); min-width: 520px; margin: 0 auto; }
+  .earth :global(img) { border: 0; border-radius: 0; }
+  .earth-image { width: 100%; }
+  .pan-hint { display: none; text-align: center; font-size: 0.75rem; color: var(--starlight); opacity: 0.7; margin: 0; }
+  @media (max-width: 567px) { .pan-hint { display: block; } }
+
+  /* A spot: a square (later Jeff's drawing) with its name under it, centered on its x/y. */
+  .spot {
+    position: absolute;
+    transform: translate(-50%, -28px);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    text-decoration: none;
+  }
+  .spot-art {
+    width: 56px; height: 56px;
+    background: var(--paper);
+    border-radius: 10px;
+    display: block; overflow: hidden;
+    transition: transform 0.15s ease, outline-color 0.15s ease, box-shadow 0.15s ease;
+    outline: 3px solid transparent; outline-offset: 3px;
+  }
+  .spot-art:has(:global(img)) { background: none; overflow: visible; }
+  .spot-art :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .spot-name {
+    font-size: 0.75rem; line-height: 1.4; white-space: nowrap;
+    color: var(--starlight); background: rgba(14, 10, 31, 0.8);
+    padding: 1px 8px; border-radius: 999px;
+    transition: transform 0.15s ease;
+  }
+  .spot:hover .spot-art, .spot:focus-visible .spot-art {
+    transform: translateY(-6px);
+    outline-color: #FFD84D;
+    box-shadow: 0 10px 0 rgba(14, 10, 31, 0.35);
+  }
+  .spot:hover .spot-name, .spot:focus-visible .spot-name { transform: translateY(-6px); }
+  .spot:focus-visible { outline: none; }
+
+  /* Back on paper: a full-width off-white ground below space. */
+  .ground {
+    background: var(--paper);
+    margin: 48px calc(50% - 50vw) -64px;
+    padding: 48px calc(50vw - 50%) 64px;
+  }
+  .ground section { margin-bottom: 48px; }
   h2 { font-size: 0.85rem; font-weight: 400; text-transform: lowercase; color: var(--quiet); margin: 0 0 12px; }
   h2 a { color: inherit; }
   .everything { margin: 0; }
+  @media (max-width: 480px) {
+    .ground { margin-bottom: -48px; padding-bottom: 48px; }
+  }
 </style>
