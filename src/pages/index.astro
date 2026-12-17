@@ -19,6 +19,12 @@ const upTo = cols.find((c) => c.id === 'up-to');
 const upToEntries = upTo ? resolveCollection(all, upTo) : [];
 
 const recent = lately(all);
+
+// Placeholder icons until Jeff's drawings go in each spot's picture. A new spot gets a star.
+const ICONS: Record<string, string> = {
+  '/c/videos': '🎬', '/c/web-art': '🎨', '/c/friends': '👯', '/c/paper': '📄',
+  '/what-music-im-listening-to': '🎧', '/how-to-play-fishbowl': '🐟', '/salida-slackline-club': '🧗',
+};
 ---
 <Base title="Jeff's Digital World" space>
   <section class="world" aria-label="Places on the Earth">
@@ -27,9 +33,9 @@ const recent = lately(all);
       <div class="earth">
         <Image class="earth-image" src={earth} alt="" widths={[400, 800, 1258]} sizes="(max-width: 800px) 90vw, 700px" format="webp" quality={85} loading="eager" />
         {spots.map((s) => (
-          <a class="spot" href={s.href} style={`left: ${s.x}%; top: ${s.y}%`}>
-            <span class="spot-art">{s.picture && <Img src={s.picture} alt="" sizes="72px" widths={[72, 144, 216]} />}</span>
-            <span class="spot-name">{s.name}</span>
+          <a class="spot" href={s.href} title={s.name} style={`left: ${s.x}%; top: ${s.y}%`}>
+            <span class="spot-art" aria-hidden="true">{s.picture ? <Img src={s.picture} alt="" sizes="72px" widths={[72, 144, 216]} /> : (ICONS[s.href] ?? '⭐')}</span>
+            <span class="sr-only">{s.name}</span>
           </a>
         ))}
       </div>
@@ -68,14 +74,15 @@ const recent = lately(all);
 </style>
 
 <style>
-  /* The stage: the curved title with the Earth under it, as big as the screen allows.
+  /* The stage: the curved title with the Earth under it. The Earth is as tall as the screen
+     (narrow screens: as wide as the screen), so the title sits just above the first screen's fold.
      Numbers come from scripts/title-arc.py: the title picture is 1487 wide, the Earth (1258 × 1349)
      starts 109 in and 178 down, so the stage is 1487 × 1527. Redo them if the title or Earth changes. */
   .world { margin: 0 calc(50% - 50vw); }
   .stage {
     position: relative;
     aspect-ratio: 1487 / 1527;
-    width: min(100vw - 24px, (100svh - 100px) * 1487 / 1527);
+    width: min(100vw - 24px, 100svh * 1487 / 1349);
     margin: 0 auto;
   }
   h1 { margin: 0; }
@@ -85,37 +92,27 @@ const recent = lately(all);
   .earth :global(img) { border: 0; border-radius: 0; }
   .earth-image { width: 100%; }
 
-  /* A spot: a square (later Jeff's drawing) with its name under it, centered on its x/y. */
+  /* A spot: a little icon (later Jeff's drawing), centered on its x/y. Its name shows as a tooltip. */
   .spot {
-    --size: clamp(28px, 9cqw, 64px);
+    --size: clamp(32px, 9cqw, 64px);
     position: absolute;
-    transform: translate(-50%, calc(var(--size) / -2));
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    transform: translate(-50%, -50%);
     text-decoration: none;
   }
   .spot-art {
     width: var(--size); height: var(--size);
-    background: var(--paper);
-    border-radius: 10px;
-    display: block; overflow: hidden;
-    transition: transform 0.15s ease, outline-color 0.15s ease, box-shadow 0.15s ease;
-    outline: 3px solid transparent; outline-offset: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: calc(var(--size) * 0.72); line-height: 1;
+    border-radius: 12px;
+    transition: transform 0.15s ease, outline-color 0.15s ease, background 0.15s ease;
+    outline: 3px solid transparent; outline-offset: 2px;
   }
-  .spot-art:has(:global(img)) { background: none; overflow: visible; }
   .spot-art :global(img) { width: 100%; height: 100%; object-fit: contain; }
-  .spot-name {
-    font-size: clamp(10px, 1.9cqw, 13px); line-height: 1.3; text-align: center;
-    width: max-content; max-width: max(90px, 22cqw);
-    color: var(--starlight); background: rgba(14, 10, 31, 0.8);
-    padding: 1px 8px; border-radius: 8px;
-    transition: transform 0.15s ease;
-  }
   .spot:hover .spot-art, .spot:focus-visible .spot-art {
     transform: translateY(-6px);
     outline-color: #FFD84D;
-    box-shadow: 0 10px 0 rgba(14, 10, 31, 0.35);
+    background: rgba(14, 10, 31, 0.35);
   }
-  .spot:hover .spot-name, .spot:focus-visible .spot-name { transform: translateY(-6px); }
   .spot:focus-visible { outline: none; }
 
   /* Back on paper: a full-width off-white ground below space. */
