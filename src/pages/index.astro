@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
 import Img from '../components/Img.astro';
 import { Image } from 'astro:assets';
-import titleScan from '../assets/jeffs-digital-world-title.png';
+import titleArc from '../assets/title-arc.png'; // the title scan's letters set along the Earth's edge (scripts/title-arc.py)
 import earth from '../assets/earth.png';
 import { getAllEntries, getAllCollections, homeSpots, lately } from '../lib/entries';
 import { resolveCollection } from '../lib/collections';
@@ -21,14 +21,11 @@ const upToEntries = upTo ? resolveCollection(all, upTo) : [];
 const recent = lately(all);
 ---
 <Base title="Jeff's Digital World" space>
-  <header>
-    <h1><Image class="title-image" src={titleScan} alt="Jeff's Digital World" widths={[480, 800, 1200, 1600]} sizes="(max-width: 800px) 100vw, 800px" format="webp" quality={85} loading="eager" /></h1>
-  </header>
-
   <section class="world" aria-label="Places on the Earth">
-    <div class="pan">
+    <div class="stage">
+      <h1><Image class="title-arc" src={titleArc} alt="Jeff's Digital World" widths={[600, 1000, 1487]} sizes="(max-width: 800px) 100vw, 800px" format="webp" quality={85} loading="eager" /></h1>
       <div class="earth">
-        <Image class="earth-image" src={earth} alt="" widths={[520, 800, 1258]} sizes="(max-width: 640px) 520px, 640px" format="webp" quality={85} loading="eager" />
+        <Image class="earth-image" src={earth} alt="" widths={[400, 800, 1258]} sizes="(max-width: 800px) 90vw, 700px" format="webp" quality={85} loading="eager" />
         {spots.map((s) => (
           <a class="spot" href={s.href} style={`left: ${s.x}%; top: ${s.y}%`}>
             <span class="spot-art">{s.picture && <Img src={s.picture} alt="" sizes="72px" widths={[72, 144, 216]} />}</span>
@@ -37,7 +34,6 @@ const recent = lately(all);
         ))}
       </div>
     </div>
-    <p class="pan-hint" aria-hidden="true">← drag to look around →</p>
   </section>
 
   <div class="ground">
@@ -59,12 +55,6 @@ const recent = lately(all);
   </div>
 </Base>
 
-<script>
-  // Phones: the Earth is wider than the screen, so start the view in the middle.
-  const pan = document.querySelector<HTMLElement>('.pan');
-  if (pan) pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
-</script>
-
 <style is:global>
   /* Placeholder stars until Jeff's hand-drawn ones arrive. */
   body.space {
@@ -78,30 +68,33 @@ const recent = lately(all);
 </style>
 
 <style>
-  header { text-align: center; margin-bottom: 24px; }
+  /* The stage: the curved title with the Earth under it, as big as the screen allows.
+     Numbers come from scripts/title-arc.py: the title picture is 1487 wide, the Earth (1258 × 1349)
+     starts 109 in and 178 down, so the stage is 1487 × 1527. Redo them if the title or Earth changes. */
+  .world { margin: 0 calc(50% - 50vw); }
+  .stage {
+    position: relative;
+    aspect-ratio: 1487 / 1527;
+    width: min(100vw - 24px, (100svh - 100px) * 1487 / 1527);
+    margin: 0 auto;
+  }
   h1 { margin: 0; }
   /* The title scan is dark ink; flip it to light so it reads on space. */
-  .title-image { width: 100%; max-width: clamp(280px, 55vw, 600px); margin: 0 auto; filter: invert(1); }
-
-  /* The world reaches the screen's edges so phones can pan across it. */
-  .world { margin: 0 calc(50% - 50vw); }
-  .pan { overflow-x: auto; scrollbar-width: none; padding: 24px 0 8px; }
-  .pan::-webkit-scrollbar { display: none; }
-  .earth { position: relative; width: min(100%, 640px); min-width: 520px; margin: 0 auto; }
+  .stage :global(.title-arc) { position: absolute; top: 0; left: 0; width: 100%; filter: invert(1); border: 0; border-radius: 0; }
+  .earth { position: absolute; left: 7.33%; top: 11.66%; width: 84.6%; container-type: inline-size; }
   .earth :global(img) { border: 0; border-radius: 0; }
   .earth-image { width: 100%; }
-  .pan-hint { display: none; text-align: center; font-size: 0.75rem; color: var(--starlight); opacity: 0.7; margin: 0; }
-  @media (max-width: 567px) { .pan-hint { display: block; } }
 
   /* A spot: a square (later Jeff's drawing) with its name under it, centered on its x/y. */
   .spot {
+    --size: clamp(28px, 9cqw, 64px);
     position: absolute;
-    transform: translate(-50%, -28px);
+    transform: translate(-50%, calc(var(--size) / -2));
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     text-decoration: none;
   }
   .spot-art {
-    width: 56px; height: 56px;
+    width: var(--size); height: var(--size);
     background: var(--paper);
     border-radius: 10px;
     display: block; overflow: hidden;
@@ -111,9 +104,10 @@ const recent = lately(all);
   .spot-art:has(:global(img)) { background: none; overflow: visible; }
   .spot-art :global(img) { width: 100%; height: 100%; object-fit: contain; }
   .spot-name {
-    font-size: 0.75rem; line-height: 1.4; white-space: nowrap;
+    font-size: clamp(10px, 1.9cqw, 13px); line-height: 1.3; text-align: center;
+    width: max-content; max-width: max(90px, 22cqw);
     color: var(--starlight); background: rgba(14, 10, 31, 0.8);
-    padding: 1px 8px; border-radius: 999px;
+    padding: 1px 8px; border-radius: 8px;
     transition: transform 0.15s ease;
   }
   .spot:hover .spot-art, .spot:focus-visible .spot-art {
