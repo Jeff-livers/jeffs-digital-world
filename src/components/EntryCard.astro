@@ -1,6 +1,7 @@
 ---
 // An entry as a card (spec §12.2): picture if set, title, When · kind, one line.
 // The whole card is the link, styled like the old site's project links (see Base.astro).
+import Img from './Img.astro';
 import { label } from '../lib/vocab';
 import { whenText } from '../lib/when';
 import type { Entry } from '../lib/entries';
@@ -11,7 +12,7 @@ const d = entry.data;
 <li>
   <a class="card" href={`/${entry.id}`}>
     <span class="card-info">
-      {d.picture && <img src={d.picture} alt="" />}
+      {d.picture && <Img src={d.picture} alt="" sizes="(max-width: 800px) 90vw, 760px" />}
       <span class="card-title">{d.title}</span>
       {d.one_line && <span class="card-line">{d.one_line}</span>}
       <span class="card-line">{whenText(entry)} · {label(d.kind)}</span>

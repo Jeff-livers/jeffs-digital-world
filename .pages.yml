@@ -3,7 +3,7 @@
 # Adding a kind or place means editing BOTH files (see README).
 
 media:
-  input: public/media
+  input: src/assets/media
   output: /media
 
 content:

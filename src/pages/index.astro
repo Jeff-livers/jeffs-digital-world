@@ -3,6 +3,8 @@
 // Each section disappears when it has nothing to show.
 import Base from '../layouts/Base.astro';
 import EntryCard from '../components/EntryCard.astro';
+import { Image } from 'astro:assets';
+import titleScan from '../assets/jeffs-digital-world-title.png';
 import { getAllEntries, getAllCollections, getHome, published, lately } from '../lib/entries';
 import { resolveCollection } from '../lib/collections';
 
@@ -24,7 +26,7 @@ const recent = lately(all);
 ---
 <Base title="Jeff's Digital World">
   <header>
-    <h1><img class="title-image" src="/jeffs-digital-world-title.png" alt="Jeff's Digital World" /></h1>
+    <h1><Image class="title-image" src={titleScan} alt="Jeff's Digital World" widths={[480, 800, 1200, 1600]} sizes="(max-width: 800px) 100vw, 800px" format="webp" quality={85} loading="eager" /></h1>
     <p class="subtitle">take a look at all my fun projects</p>
   </header>
 

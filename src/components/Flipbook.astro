@@ -3,12 +3,13 @@
 // Without JS it is just the pages, one under another. With JS: the cover alone,
 // then two-page spreads (one page at a time on narrow screens), prev/next buttons,
 // arrow keys, swipe, and a click on a page to turn it.
+import Img from './Img.astro';
 interface Props { pages: string[]; title: string }
 const { pages, title } = Astro.props;
 ---
 <section class="flipbook" aria-label={`${title}: pages`}>
   <ol class="flip-list">
-    {pages.map((src, i) => <li><img src={src} alt={`${title}, page ${i + 1} of ${pages.length}`} /></li>)}
+    {pages.map((src, i) => <li><Img src={src} alt={`${title}, page ${i + 1} of ${pages.length}`} sizes="(max-width: 640px) 100vw, 400px" loading={i < 3 ? 'eager' : 'lazy'} /></li>)}
   </ol>
 </section>
 

@@ -2,7 +2,7 @@
 // Warnings only: prints entry, field and problem. Never fails, never edits.
 // Uses the `yaml` package (listed in package.json; Astro also uses it).
 
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { parse } from 'yaml';
 
 const DIR = 'src/content/entries';
@@ -73,6 +73,16 @@ for (const { slug, data } of entries) {
   if (data.kind === 'video' && !(data.media ?? []).some(isYouTube)) warn(slug, 'media', 'video with no YouTube link');
 }
 
+// Big uploads: the site shrinks images for visitors, but the originals stay in GitHub
+// forever (even after deleting), so keep each one under about 5 MB (~3000px long side).
+const MEDIA = 'src/assets/media';
+const MAX_MB = 5;
+for (const f of readdirSync(MEDIA).filter((f) => !f.startsWith('.')).sort()) {
+  const mb = statSync(`${MEDIA}/${f}`).size / 1024 / 1024;
+  if (mb > MAX_MB) warn(f, 'upload', `${mb.toFixed(1)} MB; over ${MAX_MB} MB, try exporting it at about 3000px on the long side`);
+}
+const totalMb = readdirSync(MEDIA).reduce((sum, f) => sum + statSync(`${MEDIA}/${f}`).size, 0) / 1024 / 1024;
+
 // A Home favorite that is a draft is silently left off Home.
 const home = parse(readFileSync('src/content/home.yml', 'utf8'))?.home ?? {};
 for (const fav of home.favorites ?? []) {
@@ -104,4 +114,5 @@ if (existsSync(DICT)) {
 
 for (const { entry, field, problem } of warnings) console.log(`${entry} · ${field} · ${problem}`);
 if (typoNote) console.log(typoNote);
+console.log(`\nUploads in ${MEDIA}: ${totalMb.toFixed(1)} MB in all (revisit storage around 500 MB).`);
 console.log(`\n${warnings.length} warning${warnings.length === 1 ? '' : 's'}.`);

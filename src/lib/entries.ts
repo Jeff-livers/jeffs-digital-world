@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { RESERVED_SLUGS } from './vocab';
 import { byWhen } from './when';
+import { mediaImage } from './images';
 
 export type Entry = CollectionEntry<'entries'>;
 export type Collection = CollectionEntry<'collectionsCol'>;
@@ -15,6 +16,11 @@ function validateAll(all: Entry[], cols: Collection[], homes: Home[]) {
   for (const e of all) {
     if (RESERVED_SLUGS.includes(e.id)) throw new Error(`Entry "${e.id}": "${e.id}" is a reserved slug`);
     if (!SLUG.test(e.id)) throw new Error(`Entry "${e.id}": filename must be lowercase letters, digits and hyphens only`);
+
+    // Every image an entry uses must be an uploaded file (src/assets/media).
+    for (const path of [e.data.picture, ...e.data.media.filter((m) => mediaType(m) === 'image')]) {
+      if (path && !mediaImage(path)) throw new Error(`Entry "${e.id}": image "${path}" isn't in src/assets/media (upload it in Pages CMS → Media, or fix the file name)`);
+    }
 
     const parent = e.data.part_of?.id;
     if (!parent) continue;
