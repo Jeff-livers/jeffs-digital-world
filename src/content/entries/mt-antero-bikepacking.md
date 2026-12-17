@@ -3,14 +3,15 @@ title: Mt. Antero Bikepacking
 year: 2026
 kind: video
 relation: made
+added: 2026-12-06
 one_line: Bikepacking with Patrick
+visibility: published
+season: spring
 where: salida
 people:
   - Patrick
-topics: []
 media:
   - https://www.youtube.com/watch?v=ALMd0CYDsBs
 layout: auto
-visibility: published
-added: 2026-12-06
 ---
+We bikepacked to the base of Mt. Antero and camped. Then hiked to the summit via browns creek trail, then came down little browns creek trail. Then we biked home. 10/10
