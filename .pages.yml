@@ -71,16 +71,16 @@ content:
       # Optional
       - name: season
         type: select
-        description: Pick a season OR a month, not both.
+        description: "⚠ Season OR month, never both: filling in both stops the site from building. Leave this blank if you set a month."
         options:
           values: [spring, summer, fall, winter]
       - name: month
         type: number
-        description: 1 = January … 12 = December. Pick a season OR a month, not both.
+        description: "1 = January … 12 = December. ⚠ Month OR season, never both: filling in both stops the site from building. Leave this blank if you set a season."
         options: { min: 1, max: 12, step: 1 }
       - name: day
         type: number
-        description: Only with a month.
+        description: "Only with a month (leave blank if there's no month)."
         options: { min: 1, max: 31, step: 1 }
       - name: status
         type: select
