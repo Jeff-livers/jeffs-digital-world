@@ -11,8 +11,8 @@ const d = entry.data;
 ---
 <li>
   <a class="card" href={`/${entry.id}`}>
+    {d.picture && <Img class="card-thumb" src={d.picture} alt="" sizes="96px" widths={[96, 192, 288]} />}
     <span class="card-info">
-      {d.picture && <Img src={d.picture} alt="" sizes="(max-width: 800px) 90vw, 760px" />}
       <span class="card-title">{d.title}</span>
       {d.one_line && <span class="card-line">{d.one_line}</span>}
       <span class="card-line">{whenText(entry)} · {label(d.kind)}</span>
