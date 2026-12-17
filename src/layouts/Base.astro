@@ -36,14 +36,12 @@ const { title, space = false } = Astro.props;
     --space: #0E0A1F;
     --starlight: #E9E6F5;
     --top: 86px; /* body's top padding + the nav's height and margin: where page content starts */
-    --stars: max(100vw, 900px); /* how wide the star sheet is drawn; phones see its middle, bigger */
   }
   * { box-sizing: border-box; }
   body {
     font-family: 'Roboto Mono', monospace;
     color: var(--ink);
-    /* Jeff's hand-drawn stars, faint, on every page. One wide tile repeated down the page. */
-    background: var(--paper) url('/stars-faint.webp') top center / var(--stars) auto repeat-y;
+    background: var(--paper);
     max-width: 800px;
     margin: 0 auto;
     padding: 32px 24px 64px;

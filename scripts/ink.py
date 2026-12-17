@@ -1,6 +1,6 @@
 # One-off helper (not part of the build). Needs Python with numpy, scipy and Pillow.
 # Usage: python3 scripts/ink.py scan.jpg out.webp|out.png HEXCOLOR STRENGTH crop|no
-# Used for: public/stars-light.webp (E9E6F5 1 no), public/stars-faint.webp (000000 0.13 no),
+# Used for: public/stars-light.webp (E9E6F5 0.3 no),
 # src/assets/poke-around.png (E9E6F5 1 crop). The star tiles were then trimmed to 1896px tall so they repeat evenly.
 import sys, numpy as np
 from PIL import Image
