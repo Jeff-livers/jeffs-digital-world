@@ -5,7 +5,7 @@ kind: web-art
 relation: made
 added: 2026-12-16
 one_line: Bike ride around town
-visibility: draft
+visibility: published
 season: fall
 where: salida
 picture: /media/the-leaves-are-changing-and-so-are-we-website-screenshot.jpg
