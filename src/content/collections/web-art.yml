@@ -1,7 +1,9 @@
 title: Web art
 intro: One-page art zingers
-mode: rule
-rule:
-  kind:
-    - web-art
-  where: []
+mode: picks
+picks:
+  - lovesick-blues
+  - si-tu-vois-ma-mere
+  - jean-henry-website-art
+  - nicholas-party
+  - the-leaves-are-changing-and-so-are-we
