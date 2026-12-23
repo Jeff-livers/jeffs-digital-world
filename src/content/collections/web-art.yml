@@ -1,5 +1,7 @@
 title: Web art
-intro: One-page art pieces made for the browser.
+intro: One-page art zingers
 mode: rule
 rule:
-  kind: [web-art]
+  kind:
+    - web-art
+  where: []
