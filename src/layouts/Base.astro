@@ -60,6 +60,7 @@ const inCollection = path.startsWith('/c/');
   /* Home is Jeff's cut-out J, the same picture as the favicon. */
   nav .home { flex-shrink: 0; border-radius: 50%; transition: transform 0.15s ease; }
   nav .home:hover { transform: translateY(-2px); }
+  body.space nav .home { box-shadow: 0 0 0 2px var(--paper); } /* a sticker edge, like the ones on the Earth */
   .nav-links { display: flex; gap: 24px; }
   .nav-links a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color 0.15s ease; }
   .nav-links a:hover { border-bottom-color: #C4C9D8; } /* lighter than the current page's line */
