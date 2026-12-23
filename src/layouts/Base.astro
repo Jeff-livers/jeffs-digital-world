@@ -18,7 +18,10 @@ const { title, space = false } = Astro.props;
     <title>{title}</title>
   </head>
   <body class:list={{ space }}>
-    <nav><a href="/">home</a> · <a href="/everything">everything</a> · <a href="/collections">collections</a></nav>
+    <nav>
+      <a class="home" href="/"><img src="/favicon.png" alt="Home" width="36" height="36" /></a>
+      <span><a href="/everything">everything</a> · <a href="/collections">collections</a></span>
+    </nav>
     <main>
       <slot />
     </main>
@@ -47,7 +50,10 @@ const { title, space = false } = Astro.props;
     padding: 32px 24px 64px;
     line-height: 1.6;
   }
-  nav { font-size: 0.85rem; line-height: 22px; margin-bottom: 32px; color: var(--quiet); }
+  nav { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; line-height: 22px; margin-bottom: 18px; color: var(--quiet); }
+  /* Home is Jeff's cut-out J, the same picture as the favicon. */
+  nav .home { flex-shrink: 0; border-radius: 50%; transition: transform 0.15s ease; }
+  nav .home:hover { transform: translateY(-2px); }
   body.space { overflow-x: clip; }
   body.space nav, body.space nav a { color: var(--starlight); }
   body.space nav { position: relative; z-index: 1; } /* stays in front of Home's space section, which reaches up behind it */
