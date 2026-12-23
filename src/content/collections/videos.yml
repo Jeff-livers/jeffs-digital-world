@@ -1,5 +1,7 @@
 title: Videos
-intro: Videos I made or love.
+intro: Videos I made
 mode: rule
 rule:
-  kind: [video]
+  kind:
+    - video
+  where: []
